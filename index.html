@@ -74,6 +74,7 @@ body{position:relative}
 .brank u{display:block;text-decoration:none;background:var(--soft);border-radius:4px;margin-top:4px;overflow:hidden}.brank i{display:block;height:12px;border-radius:0 4px 4px 0;background:#5c7d93}.brank li:first-child i{background:#e0a23a}
 .bst{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}.bst label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}.bst input{font-weight:400}
 .berr{color:#c2473a;font-weight:700;min-height:0;margin:0 0 8px}
+.mkk{display:inline-flex;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}.mkk:hover{border-color:#9c6b45}.mkk{font-size:14px;padding:8px 14px;max-width:100%;box-sizing:border-box}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}.hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/0)}
 .charts svg .gl{stroke:var(--line)}.charts svg tspan.up{fill:var(--up)}.charts svg tspan.dn{fill:var(--dn)}.charts svg tspan.eq{fill:var(--mute)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
@@ -355,7 +356,7 @@ function render(){
   function v(val,txt,on){return '<span class="mv'+(on?' on':'')+'"'+(val!=null&&txt?' title="'+esc(txt)+'"':'')+'>'+(val==null?'<i class="na">미참여</i>':cf(val))+'</span>'}
   function row(r,i,isOut){var c=D.colors[r.g]||{};if(!isOut)i=rkAll.indexOf(r);return '<div class="mr'+(isOut?' out':'')+'" style="--gb:'+c.bar+'"><span class="rkc"><span class="rk'+(!isOut&&i<3?' t'+(i+1):'')+'">'+(isOut?'–':i+1)+'</span>'+(isOut?'':dl(r,i+1))+'</span><span class="mn'+(r.n.length>7?' l2':r.n.length>5?' l1':'')+'">'+(r.h&&D.hw?'<button type="button" class="nmb" data-i="'+D.rows.indexOf(r)+'">'+esc(r.n)+'</button>':'<b>'+esc(r.n)+'</b>')+(r.j?'<small>'+esc(r.j)+'</small>':'')+'</span>'+(r.p==null?'<span class="mv">–</span>':v(r.p,r.pS,k==='p'))+v(r.r,r.rS,k==='r')+v(r.w,r.wS,k==='w')+'</div>'}
   [].forEach.call($('mhead').querySelectorAll('[data-k]'),function(e){e.className=e.getAttribute('data-k')===k?'on':''});
-  $('rows').innerHTML=rk.map(function(r,i){return row(r,i,false)}).join('')+(out.length?'<div class="msep">순위 외 · 미참여 '+out.length+'명</div>'+out.map(function(r){return row(r,0,true)}).join(''):'')+(list.length?'':'<p class="sub" style="padding:10px">해당하는 길드원이 없어요.</p>');fitNames()}
+  $('rows').innerHTML=rk.map(function(r,i){return row(r,i,false)}).join('')+(out.length?'<div class="msep">순위 외 · 미참여 '+out.length+'명</div>'+out.map(function(r){return row(r,0,true)}).join(''):'')+(list.length?'':'<p class="sub" style="padding:10px;margin:0">해당하는 길드원이 없어요.</p>'+(st.q.trim()?'<p style="padding:0 10px 12px;margin:0">'+mkkA(st.q.trim(),'‘'+st.q.trim()+'’ mkk.gg에서 찾기 ↗')+'</p>':''));fitNames()}
 $('gsel').onclick=function(e){var b=e.target.closest('button');if(b){st.g=b.getAttribute('data-g');render()}};
 $('ssel').onclick=function(e){var b=e.target.closest('button');if(b){st.s=b.getAttribute('data-s');render()}};
 function pct(c,p){if(c==null||p==null||!p)return null;return (c-p)/p*100}
@@ -388,6 +389,7 @@ function cmpRow(lbl,A,Bm,k,sk){var ia=last(A.h[k]),ib=last(Bm.h[k]),va=ia>=0?A.h
   function c(v,s2,w,g){return '<td class="num'+(w?' win':'')+'">'+(v==null?'–':esc(s2))+'<small style="display:block">평균 상승 <span class="pt '+pcl(g)+'">'+(g==null?'–':pf(g))+'</span></small></td>'}
   var diff=va!=null&&vb!=null&&Math.min(va,vb)>0?Math.round(Math.max(va,vb)/Math.min(va,vb)*100-100):null;
   return '<tr><th>'+lbl+'<small style="display:block;font-weight:400">'+(diff==null?'':'차이 '+diff+'%')+'</small></th>'+c(va,ia>=0?A.h[k+'s'][ia]:'',win==='a',ga)+c(vb,ib>=0?Bm.h[k+'s'][ib]:'',win==='b',gb)+'</tr>'}
+function mkkA(n,t){return '<a class="mkk" href="'+esc('https://mkk.gg/char/scania1/'+encodeURIComponent(n))+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>'}
 function openM(r,cmp){var h=r.h;$('dT').innerHTML=esc(r.n)+tag(r.g);var B2=cmp!=null?D.rows[cmp]:null;
   var opts='<option value="">다른 길드원과 비교하기…</option>'+D.rows.map(function(x,i){return x!==r&&x.h?'<option value="'+i+'"'+(i===cmp?' selected':'')+'>'+esc(x.n)+' ('+esc(x.g)+')</option>':''}).join('');
   var sel='<label class="cmpsel"><span>비교</span><select id="cmpS" aria-label="비교할 길드원">'+opts+'</select></label>';
@@ -406,7 +408,7 @@ function openM(r,cmp){var h=r.h;$('dT').innerHTML=esc(r.n)+tag(r.g);var B2=cmp!=
     out='<div class="kp">'+kpi('토벌전',h.r,h.rs)+kpi('대항전',h.w,h.ws)+'</div>'+mini('토벌전 점수',h.r,CA)+mini('대항전 점수',h.w,'#5c7d93')
       +'<table class="ht"><thead><tr><th>주차</th><th class="num">토벌전</th><th class="num">대항전</th></tr></thead><tbody>'+rows1+'</tbody></table><p class="sub" style="margin-top:8px;font-size:12px">상승률은 바로 전에 참여한 주와 비교한 값이에요. 최근 '+D.hw.length+'주까지 보여요.</p>';
   }
-  $('dB').innerHTML=sel+out;
+  $('dB').innerHTML='<p style="margin:0 0 12px">'+mkkA(r.n,'mkk.gg에서 보기 ↗')+'</p>'+sel+out;
   $('cmpS').onchange=function(e){openM(r,e.target.value===''?null:+e.target.value)};
   if($('dlg').hidden){$('dlg').hidden=false;document.body.style.overflow='hidden';$('dX').focus()}}
 function closeM(){$('dlg').hidden=true;document.body.style.overflow=''}
