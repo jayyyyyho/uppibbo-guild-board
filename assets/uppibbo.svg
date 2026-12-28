@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 405 170" role="img" aria-label="우삐뽀">
+  <defs>
+    <linearGradient id="spring" x2="0" y2="1">
+      <stop stop-color="#d6fa70"/><stop offset=".49" stop-color="#99e455"/><stop offset="1" stop-color="#55c777"/>
+    </linearGradient>
+    <linearGradient id="sunny" x2="0.08" y2="1">
+      <stop stop-color="#fff486"/><stop offset=".58" stop-color="#ffce49"/><stop offset="1" stop-color="#ff9d35"/>
+    </linearGradient>
+    <linearGradient id="plum" x2="0" y2="1">
+      <stop stop-color="#f0ccff"/><stop offset=".46" stop-color="#d5a1ff"/><stop offset="1" stop-color="#a478f7"/>
+    </linearGradient>
+    <g id="u" transform="rotate(-7 83 94)">
+      <path d="M118 70C118 105 47 104 47 69C47 33 118 34 118 70Z M80 109L80 140M38 110H128"/>
+    </g>
+    <g id="ppi" transform="rotate(3 202 94)">
+      <path d="M153 55V122H181V55 M153 85H181 M209 55V122H237V55 M209 85H237 M265 45V140" transform="translate(12 0) scale(.91 1)"/>
+    </g>
+    <g id="ppo" transform="rotate(6 324 94)">
+      <path d="M281 49V98H312V49M281 71H312 M338 49V98H369V49 M338 71H369 M325 116V131M278 132H373"/>
+    </g>
+    <g id="letters"><use xlink:href="#u"/><use xlink:href="#ppi"/><use xlink:href="#ppo"/></g>
+    <path id="gleam" d="M0 -13Q2 -2 11 0Q2 2 0 13Q-2 2 -11 0Q-2 -2 0 -13Z"/>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none">
+      <use xlink:href="#letters" stroke="#654154" stroke-width="41" transform="translate(0 6)"/>
+      <use xlink:href="#letters" stroke="#fffdf6" stroke-width="41"/>
+      <use xlink:href="#letters" stroke="#523349" stroke-width="30" transform="translate(0 3)"/>
+      <use xlink:href="#letters" stroke="#523349" stroke-width="30"/>
+      <use xlink:href="#u" stroke="url(#spring)" stroke-width="21"/>
+      <use xlink:href="#ppi" stroke="url(#sunny)" stroke-width="18"/>
+      <use xlink:href="#ppo" stroke="url(#plum)" stroke-width="17.5"/>
+      <g stroke="#fff" stroke-width="5.5" opacity=".79">
+        <path d="M52 63Q55 55 64 52 M74 49L75 49M37 110L53 108M146 55V68M171 58V65M197 58V65M222 61V74M249 44V57M282 45V51M313 48V53M339 51V58M369 54V62M277 121L291 123"/>
+      </g>
+    </g>
+    <g stroke="#5a3b42" stroke-width="4">
+      <path d="M74 38Q50 38 46 15Q67 10 74 38Z" fill="#a5e455"/>
+      <path d="M74 38Q65 12 95 6Q101 30 74 38Z" fill="#b5ef6c"/>
+      <use xlink:href="#gleam" transform="translate(133 26) scale(.96)" fill="#ffde43" stroke-width="3"/>
+      <use xlink:href="#gleam" transform="translate(387 95)" fill="#fff077" stroke-width="3"/>
+      <use xlink:href="#gleam" transform="translate(20 69) scale(.78)" fill="#fffc8b" stroke-width="3"/>
+      <path d="M316 5L321 14L331 16L324 23L325 33L316 28L307 33L308 23L301 16L311 14Z" fill="#ffdd4b" stroke-width="3" transform="translate(29 -1) rotate(15 315 18)"/>
+    </g>
+  </g>
+</svg>

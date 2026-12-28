@@ -1,13 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우화 · 삐약단 · 보라 길드 결과</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"></head><body>
+<html lang="ko"><head><script src="account.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우삐뽀 · 우화 · 삐약단 · 보라</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"><link rel="icon" href="assets/uppibbo.svg">
 <style>
 :root{--bg:#f5efe3;--card:#fffbf3;--ink:#3a2f25;--mute:#76685a;--line:#e2d6c2;--soft:#efe5d3;--up:#2f8f5b;--dn:#c2473a;--in:#fff;color-scheme:light}
 :root[data-theme=dark]{--bg:#111112;--card:#1c1c1e;--ink:#ededed;--mute:#a4a4aa;--line:#36363a;--soft:#2a2a2d;--up:#5cc58a;--dn:#ef6b5e;--in:#252528;color-scheme:dark}
 body{position:relative}
 .thx,.thx *,.thx *::before,.thx *::after{transition:background-color .6s ease,color .6s ease,border-color .6s ease,fill .6s ease,stroke .6s ease,box-shadow .6s ease,outline-color .6s ease!important}
-.thmset{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:3;display:flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.thmset button{width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--mute);cursor:pointer}
-.thmset button[data-t=light][aria-pressed=true]{background:#e0a23a;color:#fff}.thmset button[data-t=dark][aria-pressed=true]{background:#3b3b44;color:#f3e7a6}
 .nmb{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--mute);text-underline-offset:3px;text-align:left}
 .dlg{position:fixed;inset:0;z-index:10;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center}.dlg[hidden]{display:none}
 .sheet{background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px 24px;box-shadow:0 -6px 30px rgb(0 0 0/.25)}
@@ -33,20 +30,8 @@ body{position:relative}
 .gt b{display:block;font-size:16px;line-height:1.2}.gt span{font-size:12px;color:var(--mute)}
 .gb{background:var(--card);border-radius:8px;padding:6px 4px}.gb small{display:block;color:var(--mute);font-size:11px}.gb strong{display:block;font-size:17px;line-height:1.3;white-space:nowrap}.gb strong .ch{font-size:10px;margin-left:2px}.gb em{display:block;font-style:normal;font-size:11.5px;line-height:1.3;color:var(--mute);word-break:keep-all;overflow-wrap:anywhere}
 .rkc{display:flex;flex-direction:column;align-items:center;gap:1px}.dr{font-size:10px;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.03em}.dr.up{color:var(--up)}.dr.dn{color:var(--dn)}.dr.eq{color:var(--mute)}.dr.nw{color:#d08a1a;font-size:8.5px}
-.vtabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:4px 0 14px}.vtabs button{font:inherit;font-size:16px;font-weight:700;flex:1;max-width:200px;padding:10px 6px;border:0;background:none;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}.vtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#9c6b45}
 .hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.hstats>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.hstats span{display:block;font-size:12px;color:var(--mute)}.hstats b{font-size:18px;white-space:nowrap}
 @media(max-width:600px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hgrid .card{margin:0}.hgrid .wide{grid-column:1/-1}@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}.hgrid+.card{margin-top:14px}
-.hfig{position:relative;height:240px}.hfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hfig .emp{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:0 10px}
-.hfig svg text{fill:var(--mute);font-size:11px}.hfig svg .gl{stroke:var(--line)}.hfig svg .vl{fill:var(--ink);font-weight:700}
-#hGrp{height:320px}#hGrp .dseg{cursor:pointer;transition:opacity .15s}#hGrp:has(.dseg.on) .dseg:not(.on){opacity:.35}
-.dlab{position:absolute;cursor:pointer;border:2px solid var(--c);border-radius:11px;background:color-mix(in srgb,var(--card) 88%,var(--c));box-shadow:0 0 12px color-mix(in srgb,var(--c) 35%,transparent);padding:4px 7px;display:flex;flex-direction:column;justify-content:center;line-height:1.15}.dlab.on{outline:3px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:1px}
-.dlab span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink);white-space:nowrap}.dlab i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}.dlab b{font-size:19px;font-weight:800;text-align:center;color:var(--ink)}.dlab b small{font-size:12px;margin-left:1px}@media(min-width:480px){.dlab span{font-size:14px}.dlab b{font-size:26px}}
-.glist{margin-top:10px;border:2px solid var(--c);border-radius:12px;overflow:hidden}.glh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:color-mix(in srgb,var(--card) 85%,var(--c))}.glh b{display:flex;align-items:center;gap:6px;font-size:15px}.glh i{width:10px;height:10px;border-radius:50%;background:var(--c)}.glh span{color:var(--mute);font-size:12px;flex:1}
-.glx{width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
-.glr{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 10px;border-top:1px solid var(--line);box-shadow:inset 4px 0 0 var(--gb);font-size:14px}.glr:nth-child(odd){background:color-mix(in srgb,var(--soft) 45%,transparent)}
-.gli{color:var(--mute);text-align:center}.glr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glj{color:var(--mute);font-size:12.5px;white-space:nowrap}.glp{font-weight:700;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
-.jl{margin-top:6px}.jl i{border-radius:3px}
 .cverdict{font-weight:700;min-height:1.5em;margin:4px 0 12px}
 .ctw{overflow-x:auto}.ctbl{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:320px}.ctbl col{width:auto}
 .ctbl th,.ctbl td{padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:top;text-align:center}.ctbl thead th{font-size:13px;color:var(--mute);font-weight:700;background:var(--soft)}
@@ -76,7 +61,6 @@ body{position:relative}
 .berr{color:#c2473a;font-weight:700;min-height:0;margin:0 0 8px}
 .mkk{display:inline-flex;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}.mkk:hover{border-color:#9c6b45}.mkk{font-size:14px;padding:8px 14px;max-width:100%;box-sizing:border-box}
 .gn{color:var(--gt)}:root[data-theme=dark] .gn{color:var(--gb)}
-:root[data-theme=dark] .hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/.45)}.hero{position:relative}.hero::after{content:"";position:absolute;inset:0;background:rgb(17 17 18/0)}
 .charts svg .gl{stroke:var(--line)}.charts svg tspan.up{fill:var(--up)}.charts svg tspan.dn{fill:var(--dn)}.charts svg tspan.eq{fill:var(--mute)}.charts svg .ax{fill:var(--mute)}.charts svg .vl{fill:var(--ink)}
 .gsum{display:grid;gap:10px}.gr{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:8px 10px;background:var(--bg)}
 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.gh b{font-size:16px}.gh span{color:var(--mute);font-size:13px}
@@ -84,10 +68,6 @@ body{position:relative}
 .gc small{display:block;color:var(--mute);font-size:11px}.gc strong{display:block;font-size:17px;line-height:1.3;white-space:nowrap}.gc em{display:block;font-style:normal;font-size:12px;color:var(--mute);overflow-wrap:anywhere;word-break:keep-all}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.hero i{position:absolute;inset:0;background:center 40%/cover no-repeat;opacity:0;transition:opacity .45s ease}.hero i.on{opacity:1}
-.hero i[data-h=home]{background-image:url(bg.jpg)}.hero i[data-h=rank]{background-image:url(bg2.jpg),url(bg.jpg)}.hero i[data-h=calc]{background-image:url(bg4.jpg),url(bg.jpg)}
-@media(prefers-reduced-motion:reduce){.hero i{transition:none}}
-.hero{height:clamp(150px,34vw,300px);background:var(--bg);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 .wrap{max-width:1000px;margin:0 auto;padding:0 14px 40px}
 h1{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:-10px 0 4px;word-break:keep-all}
 .sub{color:var(--mute);margin:0 0 14px;font-size:14px}
@@ -113,31 +93,181 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 @media(max-width:600px){th,td{padding:7px 3px;font-size:13px}.hide-m{display:none}}
 .foot{color:var(--mute);font-size:12px;text-align:center;margin-top:20px}.gs th,.gs td{white-space:nowrap}.load{padding:60px 0;text-align:center;color:var(--mute)}
 </style>
-<div class="thmset" role="group" aria-label="화면 색"><button type="button" data-t="light" aria-label="베이지 화면" title="베이지"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button type="button" data-t="dark" aria-label="블랙 화면" title="블랙"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></button></div>
-<div class="hero" id="hero" aria-hidden="true"><i data-h="home"></i><i data-h="rank"></i><i data-h="calc"></i></div>
-<p class="load" id="msg">결과를 불러오는 중…</p>
-<div class="wrap" id="app" hidden>
-  <h1 id="ttl"></h1><p class="sub" id="sub"></p>
-  <nav class="vtabs" role="tablist"><button type="button" role="tab" data-v="home">길드 현황</button><button type="button" role="tab" data-v="rank">점수 랭킹</button><button type="button" role="tab" data-v="calc">계산기</button></nav>
-  <div class="seg" id="gsel"></div>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-page="portal" class="desk">
+<div class="scene" aria-hidden="true"><span></span></div>
+<p class="load" id="msg" role="status">이번 주 길드 기록을 불러오고 있어요.</p>
+<div id="app" hidden>
+  <header class="top">
+    <a class="brand" aria-label="우삐뽀 첫 화면" href="#portal"><img src="assets/uppibbo.svg" alt="우삐뽀"></a>
+    <div class="identity">
+      <h1><img src="assets/uppibbo.svg" alt="우삐뽀"></h1>
+      <p id="families"></p>
+    </div>
+    <nav class="destinations" aria-label="주요 메뉴">
+      <a href="#home"><svg aria-hidden="true"><use href="assets/menu.svg#home"/></svg><strong>길드 현황</strong><span>길드별 전적과 길드원 정보</span></a>
+      <a href="#rank"><svg aria-hidden="true"><use href="assets/menu.svg#rank"/></svg><strong>점수 랭킹</strong><span>토벌전과 대항전 개인 순위</span></a>
+      <a href="#growth"><svg aria-hidden="true"><use href="assets/menu.svg#growth"/></svg><strong>성장 분석</strong><span>주간 성장률과 길드원 비교</span></a>
+      <a href="#calc"><svg aria-hidden="true"><use href="assets/menu.svg#calc"/></svg><strong>계산기</strong><span>주문서 비교와 공격력 환산</span></a>
+    </nav>
+    <div class="tools">
+      <div class="identity-links" aria-label="계정 메뉴"></div>
+      <button id="scenery" type="button" aria-pressed="false" aria-label="배경만 보기" title="배경만 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m3.5 17 5-4 3 2.3 4-5L21 16"/></svg>
+        <span>메뉴 보기</span>
+      </button>
+      <div class="thmset" role="group" aria-label="배경과 테마">
+        <button type="button" data-t="light" title="햇살 정원"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5L20 20M4 20l1.5-1.5M18.5 5.5L20 4"/></svg>낮</button>
+        <button type="button" data-t="dark" title="별빛 언덕"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15A9.4 9.4 0 0 1 9 3a9.4 9.4 0 1 0 12 12M17 2l1.2 3.8L22 7l-3.8 1.2L17 12l-1.2-3.8L12 7l3.8-1.2Z"/></svg>밤</button>
+      </div>
+    </div>
+  </header>
+  <aside class="rail" hidden></aside>
+  <main class="wrap" hidden>
+    <header class="page-head">
+      <h1 id="ttl" tabindex="-1"></h1>
+      <div class="date-block"><svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#calendar"/></svg><p id="sub"></p></div>
+      <div class="mode-slot"></div>
+    </header>
+    <div id="boardFilters">
+      <div class="seg" id="gsel" role="group" aria-label="길드 선택"></div>
+      <span class="sync-time"><svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#clock"/></svg><span id="asOf"></span></span>
+    </div>
   <section id="vHome">
-  <div class="card"><h2>길드별 이번 주</h2><div class="gsum" id="gsum"></div></div>
   <div class="hstats" id="hStats"></div>
-  <div class="charts" id="charts"></div>
+  <div class="card results">
+    <div class="ph"><h2>주간 성적</h2><span class="rank-key">전주 대비 <b class="up">▲ 상승</b> <b class="dn">▼ 하락</b></span></div>
+    <div class="gsum" id="gsum"></div>
+    <p class="membership-note">참여는 주간 점수표, 현원은 현재 명단 기준이에요. 길드를 옮기면 두 수가 다를 수 있어요.</p>
+  </div>
+  <div class="highlights">
+    <section class="card chart-panel">
+      <header class="panel-title"><h2>길드 순위 추이</h2>
+        <div class="switcher" id="leagueEvent" role="group" aria-label="순위 추이 종목">
+          <button data-chart="raid" aria-pressed="true">토벌전</button>
+          <button data-chart="war" aria-pressed="false">대항전</button>
+          <button data-chart="train" aria-pressed="false">수련장</button>
+        </div>
+      </header>
+      <div class="charts" id="charts"></div>
+    </section>
+    <section class="card leaders">
+      <header class="panel-title"><h2>개인 TOP 5</h2>
+        <select id="leaderEvent" aria-label="개인 상위 5명 종목">
+          <option value="r">토벌전</option><option value="w">대항전</option><option value="p">전투력</option>
+        </select>
+      </header>
+      <ol id="leaderList"></ol>
+      <button id="allLeaders">전체 랭킹 보기 <svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#right"/></svg></button>
+    </section>
+  </div>
   <div class="hgrid">
-    <div class="card"><h2 id="hTrendT">최근 3주 총 전투력</h2><div class="hfig" id="hTrend"></div></div>
-    <div class="card"><h2>길드원 전투력 분포</h2><div class="hfig" id="hPow"></div></div>
-    <div class="card wide"><h2>길드원 레벨 분포</h2><div class="hfig" id="hLv"></div></div>
-    <div class="card"><h2>직업군 분포</h2><div class="hfig" id="hGrp"></div><p class="sub" style="margin:4px 0 0;text-align:center;font-size:12px">직업군을 누르면 길드원 목록이 나와요.</p><div id="hGrpList"></div></div>
-    <div class="card"><h2>직업 분포</h2><div class="hfig" id="hJob"></div><div class="lg jl" id="hJobLg"></div></div>
+    <section class="card power-history" aria-labelledby="hTrendT">
+      <header class="panel-title">
+        <h2 id="hTrendT">최근 3주 총 전투력</h2>
+        <span id="trendScope" class="count-label"></span>
+      </header>
+      <div id="hTrend"></div>
+    </section>
+    <section class="card power-panel" aria-labelledby="powerTitle">
+      <header class="panel-title">
+        <h2 id="powerTitle">길드원 전투력 분포</h2>
+        <span id="powerScope" class="count-label"></span>
+      </header>
+      <div id="hPow" role="group" aria-label="전투력 구간별 길드원"></div>
+    </section>
+    <section class="card level-panel" aria-labelledby="levelTitle">
+      <header class="panel-title">
+        <h2 id="levelTitle">길드원 레벨 분포</h2>
+        <span id="levelScope" class="count-label"></span>
+      </header>
+      <div id="hLv" role="group" aria-label="레벨별 길드원"></div>
+    </section>
+  </div>
+  <dialog id="statDetails" aria-labelledby="statTitle" aria-describedby="statCaption">
+    <header class="panel-title">
+      <h2 id="statTitle"></h2>
+      <form method="dialog"><button type="submit" aria-label="상세 내역 닫기" autofocus>×</button></form>
+    </header>
+    <p id="statCaption"></p>
+    <div class="detail-scroll"><table id="statTable"></table></div>
+  </dialog>
+  <div class="jobs-grid">
+    <section class="card groups-panel">
+      <header class="panel-title">
+        <h2>직업군 분포</h2><span class="count-label" id="groupScope"></span>
+      </header>
+      <div class="groups-body">
+        <div class="group-figure">
+          <svg id="groupRing" viewBox="0 0 200 200" aria-hidden="true"></svg>
+          <div class="group-total" id="groupTotal"></div>
+        </div>
+        <div id="groupKey" role="group" aria-label="직업군 선택"></div>
+      </div>
+      <p class="group-hint">직업군을 선택하면 세부 직업과 길드원을 볼 수 있어요.</p>
+    </section>
+    <section class="card jobs-panel" id="jobPanel" aria-labelledby="jobTitle">
+      <header class="panel-title">
+        <h2 id="jobTitle">직업 분포</h2>
+        <span class="count-label" id="jobCount"></span>
+        <button type="button" class="clear-job" id="clearJob" hidden>전체 보기</button>
+      </header>
+      <div id="jobBars" role="group" aria-label="세부 직업 선택"></div>
+      <div id="jobPeople" hidden>
+        <div class="panel-title"><h3 id="jobCaption" aria-live="polite"></h3><span class="count-label">전투력순</span></div>
+        <ol id="jobRoster" tabindex="0" aria-label="선택한 직업군의 길드원"></ol>
+      </div>
+    </section>
   </div>
   <div class="card flow" id="flow"></div>
   </section>
   <section id="vRank" hidden>
-  <div class="card"><div class="ph"><h2>개인 점수</h2><div class="glg" id="glg"></div></div><p class="sub" style="margin:-6px 0 10px">닉네임을 누르면 주차별 점수 그래프가 나오고, 다른 길드원과 비교도 할 수 있어요.</p>
-    <div class="seg" id="ssel"><button data-s="r">토벌전순</button><button data-s="w">대항전순</button><button data-s="p">전투력순</button></div>
-    <div class="fr"><input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색"><select id="jsel" aria-label="직업 필터"></select></div>
-    <div class="ml"><div class="mh" id="mhead"><span>#</span><span>길드원</span><span data-k="p">전투력</span><span data-k="r">토벌전</span><span data-k="w">대항전</span></div><div id="rows"></div></div></div>
+  <div class="card"><div class="ph"><h2>개인 점수</h2><span id="rankCount" class="count-label" aria-live="polite"></span></div><p class="sub" style="margin:0 0 14px">닉네임을 누르면 주차별 점수를 확인하고 다른 길드원과 비교할 수 있어요.</p>
+    <div class="filter-row"><div class="seg switcher" id="ssel"><button data-s="r">토벌전순</button><button data-s="w">대항전순</button><button data-s="p">전투력순</button></div>
+    <div class="fr"><input type="search" id="q" placeholder="닉네임 검색" aria-label="닉네임 검색"><select id="jsel" aria-label="직업 필터"></select></div></div>
+    <div class="ml"><div class="mh" id="mhead"><span>순위</span><span>길드원</span><span data-k="p">전투력</span><span data-k="r">토벌전</span><span data-k="w">대항전</span></div><div id="rows"></div></div></div>
+  </section>
+  <section id="vGrowth" hidden>
+    <div class="card growth-overview">
+      <div class="growth-pick">
+        <h2>성장 요약</h2>
+        <div id="events" class="seg switcher" role="group" aria-label="성장 분석 종목">
+          <button type="button" data-key="r" aria-pressed="true">토벌전</button>
+          <button type="button" data-key="w" aria-pressed="false">대항전</button>
+        </div>
+      <div class="interval">
+        <select id="startWeek" aria-label="비교 시작 주차"></select>
+        <span aria-hidden="true">→</span>
+        <select id="endWeek" aria-label="비교 종료 주차"></select>
+      </div>
+      </div>
+      <div id="growthStats" aria-live="polite"></div>
+      <p class="sub" id="criteria"></p>
+    </div>
+    <div class="card growth-detail">
+      <div class="panel-title"><h2>개인별 성장률</h2><span id="growthCount" class="count-label" aria-live="polite"></span></div>
+      <div class="filter-row">
+        <div id="growthFilter" role="group" aria-label="성장률 범위">
+          <button data-mode="all">전체</button><button data-mode="up">상승</button><button data-mode="down">하락</button><button data-mode="flat">동일</button><button data-mode="missing">비교 제외</button>
+        </div>
+
+      <div class="fr">
+        <input type="search" id="growthName" placeholder="닉네임 검색" aria-label="성장 분석 닉네임 검색">
+        <select id="growthOrder" aria-label="성장률 정렬">
+          <option value="desc">성장률 높은 순</option>
+          <option value="asc">성장률 낮은 순</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
+      </div>
+      <table class="growth-table">
+        <thead><tr><th>길드원</th><th id="startLabel">시작 점수</th><th id="endLabel">종료 점수</th><th>성장률</th></tr></thead>
+        <tbody id="growthRows"></tbody>
+      </table>
+    </div>
   </section>
   <section id="vCalc" hidden>
 <div class="cseg" role="group" aria-label="계산기 고르기"><button type="button" data-c="bish" aria-pressed="true">주문서</button><button type="button" data-c="atk" aria-pressed="false">공격력 환산</button></div>
@@ -196,238 +326,14 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 </div>
 </section>
   <p class="foot" id="foot"></p>
+  <button type="button" id="toTop" aria-label="맨 위로" title="맨 위로" hidden>
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" aria-hidden="true"><path d="M5 11l7-7 7 7M12 5v15"/></svg>
+  </button>
+  </main>
   <div class="dlg" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="shd"><h3 id="dT"></h3><button type="button" class="x" id="dX" aria-label="닫기">×</button></div><div id="dB"></div></div></div>
 </div>
-<script>
-function run(D){
-var st={g:'all',s:'r',q:'',j:''};
-function $(i){return document.getElementById(i)}
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function tag(g){var c=D.colors[g]||{};return '<span class="g" style="background:'+c.tint+';color:'+c.text+'">'+esc(g)+'</span>'}
-function ch(v,p){if(!v||!p)return '';var d=p-v;return d>0?'<span class="ch up">▲'+d+'</span>':d<0?'<span class="ch dn">▼'+(-d)+'</span>':''}
-$('app').hidden=false;$('msg').hidden=true;document.title=D.title+' '+D.when.split(' (')[0];
-$('ttl').textContent=D.title;$('sub').textContent=D.when;$('foot').textContent=D.updated+' 기준 · 운영진이 매주 업데이트해요';
-$('glg').innerHTML=D.guilds.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('');
-$('gsel').innerHTML=['all'].concat(D.guilds).map(function(g){return '<button data-g="'+esc(g)+'">'+(g==='all'?'전체':esc(g))+'</button>'}).join('');
-function chart(key,ttl){var c=D.charts[key],W=320,H=200,L=44,R=12,T=14,B=36,vals=[],GSH=st.g==='all'?D.guilds:D.guilds.filter(function(g){return g===st.g});
-  D.guilds.forEach(function(g){(c.series[g]||[]).forEach(function(v){if(v)vals.push(v)})});
-  var o='<div class="card"><h2>'+ttl+'</h2>';if(!vals.length)return o+'<p class="sub">기록이 없어요.</p></div>';
-  var lo=Math.max(1,Math.min.apply(0,vals)),hi=Math.max.apply(0,vals),pd=Math.max(1,Math.ceil((hi-lo)*.15)),y0=Math.max(1,lo-pd),y1=hi+pd,n=c.labels.length;
-  function X(i){return n<2?(L+W-R)/2:L+i/(n-1)*(W-L-R)}function Y(v){return T+(v-y0)/((y1-y0)||1)*(H-T-B)}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ttl+'">';
-  for(var k=0;k<=3;k++){var v=Math.round(y0+(y1-y0)*k/3),y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="gl" stroke="#e2d6c2" stroke-dasharray="3 4"/><text class="ax" x="'+(L-6)+'" y="'+(y+4)+'" font-size="10" fill="#76685a" text-anchor="end">'+v+'위</text>'}
-  c.labels.forEach(function(l,i){var p=l.split(' ');s+='<text class="ax" x="'+X(i)+'" y="'+(H-20)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[0])+'</text><text class="ax" x="'+X(i)+'" y="'+(H-8)+'" font-size="9" fill="#76685a" text-anchor="middle">'+esc(p[1]||'')+'</text>'});
-  GSH.forEach(function(g){var col=D.colors[g].bar,pts=(c.series[g]||[]).map(function(v,i){return v?[X(i),Y(v),v]:null}),seg=[];
-    function fl(){if(seg.length>1)s+='<polyline points="'+seg.map(function(q){return q[0]+','+q[1]}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.2"/>';seg=[]}
-    pts.forEach(function(q){q?seg.push(q):fl()});fl();
-    pts.forEach(function(q,i){if(!q)return;s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="'+col+'"/>';if(i===pts.length-1||!pts[i+1]){var pv=i===pts.length-1&&i>0&&pts[i-1]?pts[i-1][2]:null,d=pv?pv-q[2]:null;s+='<text x="'+(d==null?q[0]:q[0]-7)+'" y="'+(q[1]-7)+'" font-size="10" font-weight="700" class="vl" fill="#3a2f25" text-anchor="middle">'+q[2]+(d==null?'':'<tspan dx="1.5" font-size="7.5" class="'+(d>0?'up':d<0?'dn':'eq')+'">('+(d>0?'▲'+d:d<0?'▼'+(-d):'–')+')</tspan>')+'</text>'}})});
-  return o+s+'</svg><div class="lg">'+GSH.map(function(g){return '<span><i style="background:'+D.colors[g].bar+'"></i>'+esc(g)+'</span>'}).join('')+'</div></div>'}
-function drawCharts(){$('charts').innerHTML=chart('raid','토벌전 순위 변화')+chart('war','대항전 순위 변화')+(D.charts.train.labels.length?chart('train','수련장 순위 변화'):'');}
-{const ci=['cAtkA','cStatA','cAmpA','cAtkB','cStatB','cAmpB','cKStat','cKAmp'],CK='atk-calc',E=i=>document.getElementById(i);
-  const map={cAtkA:'atkA',cStatA:'statA',cAmpA:'ampA',cAtkB:'atkB',cStatB:'statB',cAmpB:'ampB',cKStat:'kStat',cKAmp:'kAmp'};
-  const nv=i=>{const n=Number(E(i).value.replace(/[,%\s]/g,''));return Number.isFinite(n)?n:null},cf=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
-  const calc=()=>{const k={Atk:1,Stat:nv('cKStat'),Amp:nv('cKAmp')},t={};let bad=false;
-    for(const s2 of['A','B']){t[s2]=0;for(const x of['Atk','Stat','Amp']){const v=nv('c'+x+s2),ok=v!==null&&k[x]!==null,o=E('c'+x+s2+'r');
-      if(!ok){bad=true;o.textContent='숫자만 입력해 주세요';continue}t[s2]+=v*k[x];o.textContent=x==='Atk'||!v?'':`= ${cf(v*k[x])}`}E('cSum'+s2).textContent=cf(t[s2])}
-    const dd=(el,a,b)=>{if(a==null||b==null){el.textContent='';el.className='cd';return}const d=Math.round((a-b)*100)/100;el.textContent=d?(d>0?'+':'−')+cf(Math.abs(d)):'0';el.className='cd '+(d>0?'pa':d<0?'pb':'')};
-    for(const x of['Atk','Stat','Amp']){const a=nv('c'+x+'A'),b=nv('c'+x+'B');dd(E('c'+x+'D'),a!=null&&k[x]!=null?a*k[x]:null,b!=null&&k[x]!=null?b*k[x]:null)}
-    dd(E('cSumD'),t.A,t.B);
-    const d=Math.round((t.A-t.B)*100)/100;
-    E('cVerdict').textContent=bad?'숫자가 아닌 칸이 있어요.':!t.A&&!t.B?'수치를 넣으면 공격력으로 합산해요.':!t.A||!t.B?'다른 쪽도 채우면 둘을 비교해요.':d?`${d>0?'A':'B'} 장비가 공격력 ${cf(Math.abs(d))}만큼 더 높아요.`:'A와 B 장비가 같아요.'};
-  const save=()=>{try{localStorage.setItem(CK,JSON.stringify(Object.fromEntries(ci.map(i=>[map[i],E(i).value]))))}catch{}};
-  try{const o=JSON.parse(localStorage.getItem(CK))||{};for(const i of ci)if(typeof o[map[i]]==='string')E(i).value=o[map[i]]}catch{}
-  E('vCalc').addEventListener('input',()=>{calc();save()});
-  E('cReset').onclick=()=>{ci.slice(0,6).forEach(i=>E(i).value='');calc();save()};calc()}
-{const $b=i=>document.getElementById(i),T={i:'주스탯(INT)',p:'INT %',d:'데미지 증폭 %',a:'공격력'};
-  const D={bSi:'76158',bSp:'338.1',bSf:'1690234',bSs:'3338.4',bSd:'124.4'},K='bishop-scroll-calc',S=Object.keys(D),O=['baA','biA','bdA','baB','biB','bdB'],ids=[...O,...S];
-  const MAP={baA:'aA',biA:'iA',bdA:'dA',baB:'aB',biB:'iB',bdB:'dB',bSi:'si',bSp:'sp',bSf:'sf',bSs:'ss',bSd:'sd'};
-  const LL=[['i',1000],['i',900],['i',500],['d',3],['d',2],['d',1],['a',5000],['a',2500],['a',1000]];
-  const n=i=>$b(i).value===''?NaN:+$b(i).value,f=(x,d=0)=>x.toLocaleString('ko-KR',{maximumFractionDigits:d});
-  const gain=(t,v)=>{if(t==='d')return v/(100+n('bSd'));if(t==='a')return v/n('bSf');const x=t==='i'?v*(1+n('bSp')/100):n('bSi')*v/100;return(1+x/n('bSf'))*(1+x/100/(100+n('bSs')))-1};
-  const comb=(a,i,d)=>{const x=i*(1+n('bSp')/100);return(1+(a+x)/n('bSf'))*(1+x/100/(100+n('bSs')))*(1+d/(100+n('bSd')))-1};
-  const toInt=g=>{const a=1/n('bSf'),b=1/(100*(100+n('bSs'))),p=a+b;return(-p+Math.sqrt(p*p+4*a*b*g))/(2*a*b)/(1+n('bSp')/100)};
-  const name=(t,v)=>t==='i'?`주스탯 +${f(v,2)}`:t==='a'?`공격력 +${f(v,2)}`:t==='p'?`주스탯 +${f(v,2)}%`:`데미지 증폭 +${f(v,2)}%`,pc=g=>'+'+(g*100).toFixed(3)+'%';
-  const draw=()=>{const ok=S.every(i=>n(i)>=0)&&n('bSf')>0;$b('bEr').textContent=ok?'':'내 스탯 칸을 모두 채워 주세요. 공격력은 0보다 커야 해요.';
-    const ov=i=>$b(i).validity.badInput?NaN:$b(i).value===''?0:+$b(i).value,V={A:{},B:{}};let good=true;
-    for(const x of'AB')for(const t of'aid'){const v=ov('b'+t+x);V[x][t]=v;if(!(v>=0))good=false;$b('b'+t+x+'r').textContent=!(v>=0)?'0 이상 숫자':ok&&v?pc(gain(t,v)):''}
-    const df=(el,d)=>{const z=d==null||Math.abs(d)<5e-6;el.textContent=d==null?'':z?'0':(d>0?'+':'−')+(Math.abs(d)*100).toFixed(3)+'%p';el.className='cd '+(z?'':d>0?'pa':'pb')};
-    const any=x=>V[x].a+V[x].i+V[x].d>0,go=ok&&good;
-    for(const t of'aid')df($b('b'+t+'D'),go&&(V.A[t]||V.B[t])?gain(t,V.A[t])-gain(t,V.B[t]):null);
-    if(go){const a=comb(V.A.a,V.A.i,V.A.d),b=comb(V.B.a,V.B.i,V.B.d),both=any('A')&&any('B');$b('bOa').textContent=any('A')?pc(a):'–';$b('bOb').textContent=any('B')?pc(b):'–';df($b('bOd'),both?a-b:null);
-      if(both){const r=Math.max(a,b)/Math.min(a,b);$b('bSay').textContent=r<1.0005?'두 주문서의 효율이 같아요':`${a>b?'A':'B'} 주문서가 ${f((r-1)*100,1)}% 더 효율적이에요`;$b('bEq').textContent=`주스탯으로 바꾸면 A는 약 ${f(toInt(a))}, B는 약 ${f(toInt(b))}이에요.`}
-      else{$b('bSay').textContent=any('A')||any('B')?'다른 주문서도 채우면 비교해요':'A·B 주문서의 수치를 넣어 주세요';$b('bEq').textContent=''}}
-    else{$b('bOa').textContent=$b('bOb').textContent='–';df($b('bOd'),null);$b('bSay').textContent=ok?'주문서 수치를 확인해 주세요':'아래 내 스탯을 확인해 주세요';$b('bEq').textContent=''}
-    if(ok){const q=LL.map(([t,v])=>[name(t,v),gain(t,v)]).sort((x,y)=>y[1]-x[1]);$b('bRank').innerHTML=q.map(([m,g])=>`<li><div><span>${m}</span><b>${pc(g)}</b></div><u><i style="width:${g/q[0][1]*100}%"></i></u></li>`).join('')}else $b('bRank').innerHTML=''};
-  const put=o=>{for(const i of ids)if(typeof o?.[MAP[i]]==='string')$b(i).value=o[MAP[i]]};
-  const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(ids.map(i=>[MAP[i],$b(i).value]))))}catch{}};
-  for(const i of ids)$b(i).addEventListener('input',()=>{draw();save()});
-  $b('bRe').onclick=()=>{for(const i of S)$b(i).value=D[i];draw();save()};
-  $b('bClr').onclick=()=>{for(const i of O)$b(i).value='';draw();save()};
-  for(const i of S)$b(i).value=D[i];try{put(JSON.parse(localStorage.getItem(K)))}catch{};draw();
-  let cv='bish';try{cv=localStorage.getItem('calc-view')==='atk'?'atk':'bish'}catch{}
-  const show=v=>{cv=v;$b('cBish').hidden=v!=='bish';$b('cAtk').hidden=v!=='atk';document.querySelectorAll('.cseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===v)));try{localStorage.setItem('calc-view',v)}catch{}};
-  document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>show(b.dataset.c));show(cv)}
-function fS(n){if(n==null||!isFinite(n))return '–';var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(Math.abs(n)>=U[k][0]){var x=n/U[k][0];return (+x.toFixed(x>=100?0:1))+U[k][1]}return String(Math.round(n))}
-function mS(n){var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(n>=U[k][0]){var x=n/U[k][0];return x.toFixed(x>=100?0:x>=10?1:2)+U[k][1]}return String(Math.round(n))}
-var GH={전사:22,마법사:205,궁수:100,도적:265,해적:330,기타:35};function pal(g,i){return 'hsl('+GH[g]+' 70% '+Math.max(58,84-(i||0)*9)+'%)'}function palS(g){return 'hsl('+GH[g]+' 45% 45%)'}
-var HF={};function hFig(id,fn){var el=$(id);HF[id]=fn;if(!el._ro&&window.ResizeObserver){el._ro=new ResizeObserver(function(){if(HF[id])HF[id]()});el._ro.observe(el)}fn()}
-function emptyFig(el,t){el.innerHTML='<div class="emp">'+esc(t)+'</div>'}
-function axisY(max,H,T,B,W,L,f,n){var o='';for(var k=0;k<=n;k++){var v=max*k/n,y=T+(1-v/max)*(H-T-B);o+='<line class="gl" x1="'+L+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(f(v))+'</text>'}return o}
-function barFig(id,items,col,emptyT){var el=$(id);hFig(id,function(){var W=el.clientWidth,H=el.clientHeight;if(!W)return;if(!items.some(function(x){return x.v})){emptyFig(el,emptyT);return}
-  var L=30,T=18,B=34,max=Math.max.apply(0,items.map(function(x){return x.v}))*1.18,bw=(W-L-6)/items.length,o=axisY(max,H,T,B,W,L,function(v){return String(Math.round(v))},4),every=Math.ceil(items.length/(W/44));
-  items.forEach(function(x,i){var hh=x.v/max*(H-T-B),X=L+i*bw+bw*.15,w=bw*.7;o+='<rect x="'+X+'" y="'+(H-B-hh)+'" width="'+w+'" height="'+hh+'" rx="3" fill="'+col+'"><title>'+esc(String(x.l).replace('|',' '))+' '+x.v+'명</title></rect>';if(x.v&&bw>14)o+='<text class="vl" x="'+(X+w/2)+'" y="'+(H-B-hh-5)+'" text-anchor="middle">'+x.v+'</text>';if(i%every===0){var pp=String(x.l).split('|');o+='<text x="'+(X+w/2)+'" y="'+(H-(pp.length>1?17:12))+'" text-anchor="middle" style="font-size:10px">'+pp.map(function(t,k){return '<tspan x="'+(X+w/2)+'" dy="'+(k?12:0)+'">'+esc(t)+'</tspan>'}).join('')+'</text>'}});
-  el.innerHTML='<svg role="img">'+o+'</svg>'})}
-var grpSel=null;
-function homeExtra(){var ms=(D.mem||[]).filter(function(m){return st.g==='all'||m.g===st.g}),pw=ms.map(function(m){return m.p}).filter(function(v){return v>0}),lv=ms.map(function(m){return m.lv}).filter(function(v){return v>0});
-  if(!D.mem){[].forEach.call(document.querySelectorAll('#hStats,.hgrid'),function(e){e.hidden=true});return}
-  function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
-  $('hStats').innerHTML=[['길드원',ms.length+'명'],['평균 전투력',pw.length?fS(avg(pw)):'–'],['최고 전투력',pw.length?fS(Math.max.apply(0,pw)):'–'],['평균 레벨',lv.length?avg(lv).toFixed(1):'–']].map(function(a){return '<div><span>'+a[0]+'</span><b>'+esc(a[1])+'</b></div>'}).join('');
-  // 3주 총 전투력
-  var tp=D.tp,gsl=st.g==='all'?D.guilds:[st.g],pts3=tp.labels.map(function(l,i){var t=0,n=0;gsl.forEach(function(g){t+=(tp.s[g]||[])[i]||0;n+=(tp.n[g]||[])[i]||0});return{l:l,s:t,n:n}});
-  $('hTrendT').textContent='최근 3주 총 전투력'+(st.g==='all'?'':' · '+st.g);
-  var el=$('hTrend');hFig('hTrend',function(){var W=el.clientWidth,H=el.clientHeight;if(!W)return;var pp=pts3.filter(function(p){return p.n});if(!pp.length){emptyFig(el,'기록이 없어요.');return}
-    var L=52,T=26,B=32,R2=24,lo=Math.min.apply(0,pp.map(function(p){return p.s})),hi=Math.max.apply(0,pp.map(function(p){return p.s})),pd=(hi-lo)*.15||hi*.1,y0=Math.max(0,lo-pd),y1=hi+pd;
-    function X(i){return L+(i/(pts3.length-1))*(W-L-R2)}function Y(v){return T+(1-(v-y0)/(y1-y0))*(H-T-B)}var o='';
-    for(var k=0;k<=4;k++){var v=y0+(y1-y0)*k/4,y=Y(v);o+='<line class="gl" x1="'+L+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(fS(v))+'</text>'}
-    pts3.forEach(function(p,i){o+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(p.l)+'</text>'});
-    var pl=pts3.map(function(p,i){return p.n?[X(i),Y(p.s)]:null}).filter(Boolean);if(pl.length>1)o+='<polyline points="'+pl.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="#c9568f" stroke-width="2.5"/>';
-    pts3.forEach(function(p,i){if(p.n)o+='<circle cx="'+X(i)+'" cy="'+Y(p.s)+'" r="5" fill="#c9568f" stroke="var(--card)"/><text class="vl" x="'+X(i)+'" y="'+(Y(p.s)-11)+'" text-anchor="middle">'+esc(fS(p.s))+'</text>'});
-    el.innerHTML='<svg role="img" aria-label="최근 3주 총 전투력">'+o+'</svg>'});
-  var PB=[['5천조|미만',0,5e15],['5천조|~1경',5e15,1e16],['1~5경',1e16,5e16],['5~10경',5e16,1e17],['10~15경',1e17,1.5e17],['15~20경',1.5e17,2e17],['20경+',2e17,Infinity]];
-  barFig('hPow',PB.map(function(b){return{l:b[0],v:pw.filter(function(x){return x>=b[1]&&x<b[2]}).length}}),'#efc29c','전투력 정보가 없어요.');
-  var lmin=lv.length?Math.min.apply(0,lv):0,lmax=lv.length?Math.max.apply(0,lv):-1,lvs=[];for(var q=lmin;q<=lmax;q++)lvs.push(q);
-  barFig('hLv',lvs.map(function(L){return{l:String(L),v:lv.filter(function(x){return x===L}).length}}),'#aebbe4','레벨 정보가 아직 없어요.');
-  // 직업군
-  var byG={};ms.forEach(function(m){var g=m.gr||'기타',j=m.j||'미입력';byG[g]=byG[g]||{};byG[g][j]=(byG[g][j]||0)+1});
-  var GS=(D.gn||['전사','마법사','궁수','도적','해적']).concat(byG['기타']?['기타']:[]);if(grpSel&&!byG[grpSel])grpSel=null;
-  var DC={전사:['#ffc27a','#ff8a2b'],마법사:['#a9dcff','#2f8cff'],궁수:['#b6f27a','#4fc21e'],도적:['#d9b4ff','#9a5cf0'],해적:['#ffa8d0','#f0559a'],기타:['#ffe27a','#f2b705']};
-  var ge=$('hGrp');hFig('hGrp',function(){var W=ge.clientWidth,H=ge.clientHeight;if(!W)return;var parts=GS.map(function(g){var v=0;for(var j in byG[g]||{})v+=byG[g][j];return{g:g,v:v}}).filter(function(p){return p.v});if(!parts.length){emptyFig(ge,'직업 정보가 없어요.');return}
-    var tot=parts.reduce(function(a,p){return a+p.v},0),mob=W<480,bw=mob?62:96,bh=mob?46:58,cx=W/2,cy=H/2,r=Math.min(mob?W/2-bw-12:W*.2,H*.36),ri=r*.6,gap=parts.length>1?.012:0;
-    function P(rr,a){return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]}var uid='dg'+Math.random().toString(36).slice(2,7);
-    var defs='<filter id="'+uid+'gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="'+(mob?4:6)+'" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="'+uid+'num" x1="0" x2="1"><stop offset="0" stop-color="#b57bff"/><stop offset="1" stop-color="#5ab8ff"/></linearGradient>';
-    var seg='',a0=-Math.PI/2,lab=[];
-    parts.forEach(function(p,k){var c=DC[p.g]||DC['기타'],a1=a0+p.v/tot*Math.PI*2,s0=a0+gap,s1=Math.max(s0+.002,a1-gap),lg=s1-s0>Math.PI?1:0,A=P(r,s0),B2=P(r,s1),C=P(ri,s1),E=P(ri,s0);
-      defs+='<linearGradient id="'+uid+'g'+k+'" gradientUnits="userSpaceOnUse" x1="'+A[0]+'" y1="'+A[1]+'" x2="'+C[0]+'" y2="'+C[1]+'"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient>';
-      seg+=p.v===tot?'<circle data-g="'+esc(p.g)+'" class="dseg'+(grpSel===p.g?' on':'')+'" cx="'+cx+'" cy="'+cy+'" r="'+((r+ri)/2)+'" fill="none" stroke="url(#'+uid+'g'+k+')" stroke-width="'+(r-ri)+'"/>'
-        :'<path data-g="'+esc(p.g)+'" class="dseg'+(grpSel===p.g?' on':'')+'" d="M'+A[0]+','+A[1]+'A'+r+','+r+' 0 '+lg+' 1 '+B2[0]+','+B2[1]+'L'+C[0]+','+C[1]+'A'+ri+','+ri+' 0 '+lg+' 0 '+E[0]+','+E[1]+'Z" fill="url(#'+uid+'g'+k+')"/>';
-      var am=(a0+a1)/2;lab.push({p:p,c:c,am:am,right:Math.cos(am)>=0,y:cy+(r+bh*.55)*Math.sin(am)});a0=a1});
-    [true,false].forEach(function(side){var L2=lab.filter(function(l){return l.right===side}).sort(function(a,b){return a.y-b.y}),mn=bh/2+4,mx=H-bh/2-4;
-      L2.forEach(function(l,i){l.y=Math.max(mn,Math.min(mx,l.y));if(i&&l.y<L2[i-1].y+bh+8)l.y=L2[i-1].y+bh+8});
-      for(var i=L2.length-1;i>=0;i--){if(L2[i].y>mx)L2[i].y=mx;if(i<L2.length-1&&L2[i].y>L2[i+1].y-bh-8)L2[i].y=L2[i+1].y-bh-8}});
-    var lines='',boxes='';
-    lab.forEach(function(l){var a=P(r+2,l.am),bx=l.right?Math.min(W-bw-4,cx+r+(mob?8:34)):Math.max(4,cx-r-(mob?8:34)-bw),ex=l.right?bx:bx+bw,mxp=l.right?Math.max(a[0]+8,ex-12):Math.min(a[0]-8,ex+12),col=l.c[1];
-      lines+='<polyline points="'+a[0]+','+a[1]+' '+mxp+','+l.y+' '+ex+','+l.y+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+a[0]+'" cy="'+a[1]+'" r="4" fill="var(--card)" stroke="'+col+'" stroke-width="2"/>';
-      boxes+='<div role="button" tabindex="0" data-g="'+esc(l.p.g)+'" aria-pressed="'+(grpSel===l.p.g)+'" class="dlab'+(grpSel===l.p.g?' on':'')+'" style="left:'+bx+'px;top:'+(l.y-bh/2)+'px;width:'+bw+'px;height:'+bh+'px;--c:'+col+'"><span><i></i>'+esc(l.p.g)+'</span><b>'+l.p.v+'<small>명</small></b></div>'});
-    var cf=mob?28:36;
-    var center='<circle cx="'+cx+'" cy="'+cy+'" r="'+(ri-2)+'" fill="var(--card)" stroke="var(--line)"/><text x="'+cx+'" y="'+(cy-cf*.3)+'" text-anchor="middle" style="fill:var(--mute);font-size:'+(mob?11:14)+'px">총 인원</text><text x="'+cx+'" y="'+(cy+cf*.65)+'" text-anchor="middle" style="font-size:'+cf+'px;font-weight:800;fill:url(#'+uid+'num)">'+tot+'<tspan style="font-size:'+(cf*.5)+'px">명</tspan></text>';
-    ge.innerHTML='<svg role="img" aria-label="직업군 분포"><defs>'+defs+'</defs><g filter="url(#'+uid+'gl)">'+seg+'</g>'+center+lines+'</svg>'+boxes});
-  (function(){var el=$('hGrpList');if(!grpSel){el.innerHTML='';return}var g=grpSel,cc=(DC[g]||DC['기타'])[1],L3=ms.filter(function(m){return (m.gr||'기타')===g}).sort(function(a,b){return (b.p||0)-(a.p||0)});
-    el.innerHTML='<div class="glist" style="--c:'+cc+'"><div class="glh"><b><i></i>'+esc(g)+' '+L3.length+'명</b><span>전투력순</span><button type="button" class="glx" aria-label="목록 닫기">×</button></div>'+L3.map(function(m,i){return '<div class="glr" style="--gb:'+((D.colors[m.g]||{}).bar||'#ccc')+'"><span class="gli">'+(i+1)+'</span><b>'+esc(m.n)+'</b><span class="glj">'+esc(m.j||'미입력')+'</span><span class="glp">'+(m.p?esc(mS(m.p)):'–')+'</span></div>'}).join('')+'</div>';
-    el.querySelector('.glx').onclick=function(){grpSel=null;homeExtra()}})();
-  function pick(g){grpSel=grpSel===g?null:g;homeExtra();if(grpSel)$('hGrpList').scrollIntoView({behavior:'smooth',block:'nearest'})}
-  ge.onclick=function(e){var t=e.target.closest('[data-g]');if(t)pick(t.getAttribute('data-g'))};ge.onkeydown=function(e){var t=e.target.closest('.dlab');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.getAttribute('data-g'))}};
-  // 직업 분포
-  var je=$('hJob');hFig('hJob',function(){var W=je.clientWidth,H=je.clientHeight;if(!W)return;var cols=GS.map(function(g){return{g:g,st:Object.keys(byG[g]||{}).map(function(j){return[j,byG[g][j]]}).sort(function(a,b){return b[1]-a[1]})}}),tot=cols.map(function(c){return c.st.reduce(function(a,s2){return a+s2[1]},0)});
-    if(!tot.some(Boolean)){emptyFig(je,'직업 정보가 없어요.');return}
-    var L=30,T=16,B=30,max=Math.max.apply(0,tot)*1.15,bw=(W-L-8)/cols.length,o=axisY(max,H,T,B,W,L,function(v){return String(Math.round(v))},4);
-    cols.forEach(function(c,i){var x=L+i*bw+bw*.18,w=bw*.64,y=H-B;c.st.forEach(function(s2,k){var hh=s2[1]/max*(H-T-B);y-=hh;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="'+pal(c.g,k)+'" stroke="'+palS(c.g)+'" stroke-width="1"><title>'+esc(s2[0])+' '+s2[1]+'명</title></rect>';if(hh>16)o+='<text class="vl" x="'+(x+w/2)+'" y="'+(y+hh/2+4)+'" text-anchor="middle">'+s2[1]+'</text>'});
-      o+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(c.g)+'</text>'});
-    je.innerHTML='<svg role="img" aria-label="직업 분포">'+o+'</svg>'});
-  $('hJobLg').innerHTML=GS.map(function(g){return Object.keys(byG[g]||{}).map(function(j){return[j,byG[g][j]]}).sort(function(a,b){return b[1]-a[1]}).map(function(s2,k){return '<span><i style="background:'+pal(g,k)+';border:1px solid '+palS(g)+'"></i>'+esc(s2[0])+' '+s2[1]+'</span>'}).join('')}).join('')}
-var view=location.hash==='#rank'?'rank':location.hash==='#calc'?'calc':'home';
-function setView(v){view=v;[].forEach.call(document.querySelectorAll('.hero i'),function(e){e.className=e.getAttribute('data-h')===v?'on':''});$('vHome').hidden=v!=='home';$('vRank').hidden=v!=='rank';$('vCalc').hidden=v!=='calc';$('gsel').style.display=v==='calc'?'none':'';[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-v')===v))});try{history.replaceState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}if(v==='home')homeExtra();else if(typeof fitNames==='function')fitNames()}
-[].forEach.call(document.querySelectorAll('.vtabs button'),function(b){b.onclick=function(){setView(b.getAttribute('data-v'))}});
-function render(){
-  [].forEach.call($('gsel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===st.g)});
-  [].forEach.call($('ssel').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===st.s)});
-  var gs=D.gsum.filter(function(r){return st.g==='all'||r.g===st.g});
-  function rc(lbl,v,pv,sum){return '<div class="gb"><small>'+lbl+'</small><strong>'+(v?v+'위':'–')+ch(v,pv)+'</strong>'+(sum!=null?'<em>'+esc(sum)+'</em>':'')+'</div>'}
-  $('gsum').style.gridTemplateColumns='repeat('+gs.length+',minmax(0,1fr))';
-  $('gsum').innerHTML=gs.map(function(r){var c=D.colors[r.g];return '<div class="gcol" style="border-top-color:'+c.bar+'"><div class="gt"><b class="gn" style="--gt:'+c.text+';--gb:'+c.bar+'">'+esc(r.g)+'</b><span>참여 '+r.p+'/'+r.n+'</span></div>'+rc('토벌전',r.rk.raid,r.pv.raid,r.raidS)+rc('대항전',r.rk.war,r.pv.war,r.warS)+rc('수련장',r.rk.train,r.pv.train,null)+'</div>'}).join('');
-  var f=D.flow,inG=function(x){return st.g==='all'||x.g===st.g||x.from===st.g||x.to===st.g};
-  function line(lbl,col,arr,fmt){arr=arr.filter(inG);return '<p><b style="background:'+col+'">'+lbl+' '+arr.length+'</b>'+(arr.length?arr.map(fmt).join(', '):'<span class="sub">없음</span>')+'</p>'}
-  $('flow').innerHTML='<div class="ph"><h2>길드원 변동</h2><span class="sub" style="font-size:12px;margin-top:4px">'+esc(f.range||'')+'</span></div>'+line('신규 가입','#2f8f5b',f.joined,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('탈퇴','#c2473a',f.left,function(x){return esc(x.n)+'('+esc(x.g)+')'})+line('길드 이동','#5c7d93',f.moved,function(x){return esc(x.n)+' '+esc(x.from)+'→'+esc(x.to)});
-  drawCharts();if(view==='home')homeExtra();
-  var k=st.s,q=st.q.trim().toLowerCase(),base=D.rows.filter(function(r){return(st.g==='all'||r.g===st.g)&&(!st.j||r.j===st.j)}),qf=function(r){return !q||r.n.toLowerCase().indexOf(q)>=0},list=base.filter(qf);
-  var rkAll=base.filter(function(r){return r[k]!=null}).sort(function(a,b){return b[k]-a[k]}),rk=rkAll.filter(qf),out=list.filter(function(r){return r[k]==null});
-  var PR=null,hn=D.hw?D.hw.length:0;if(k!=='p'&&hn>1){var pi=hn-2;PR=new Map();base.filter(function(r){return r.h&&r.h[k][pi]!=null}).sort(function(a,b){return b.h[k][pi]-a.h[k][pi]}).forEach(function(r,i){PR.set(r,i+1)})}
-  function dl(r,cur){if(!PR)return '';var p=PR.get(r);if(p==null){var a=r.h?r.h[k]:[],had=a.slice(0,a.length-1).some(function(x){return x!=null});return had?'':'<small class="dr nw">NEW</small>'}var d=p-cur;return d>0?'<small class="dr up">▲'+d+'</small>':d<0?'<small class="dr dn">▼'+(-d)+'</small>':'<small class="dr eq">–</small>'}
-  function cf(n){if(n==null||isNaN(n))return '–';var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++){if(n>=U[k][0]){var x=n/U[k][0],d=x<10?2:x<100?1:0;return (+x.toFixed(d)).toLocaleString('ko-KR',{maximumFractionDigits:d})+U[k][1]}}return Math.round(n).toLocaleString('ko-KR')}
-  function v(val,txt,on){return '<span class="mv'+(on?' on':'')+'"'+(val!=null&&txt?' title="'+esc(txt)+'"':'')+'>'+(val==null?'<i class="na">미참여</i>':cf(val))+'</span>'}
-  function row(r,i,isOut){var c=D.colors[r.g]||{};if(!isOut)i=rkAll.indexOf(r);return '<div class="mr'+(isOut?' out':'')+'" style="--gb:'+c.bar+'"><span class="rkc"><span class="rk'+(!isOut&&i<3?' t'+(i+1):'')+'">'+(isOut?'–':i+1)+'</span>'+(isOut?'':dl(r,i+1))+'</span><span class="mn'+(r.n.length>7?' l2':r.n.length>5?' l1':'')+'">'+(r.h&&D.hw?'<button type="button" class="nmb" data-i="'+D.rows.indexOf(r)+'">'+esc(r.n)+'</button>':'<b>'+esc(r.n)+'</b>')+(r.j?'<small>'+esc(r.j)+'</small>':'')+'</span>'+(r.p==null?'<span class="mv">–</span>':v(r.p,r.pS,k==='p'))+v(r.r,r.rS,k==='r')+v(r.w,r.wS,k==='w')+'</div>'}
-  [].forEach.call($('mhead').querySelectorAll('[data-k]'),function(e){e.className=e.getAttribute('data-k')===k?'on':''});
-  $('rows').innerHTML=rk.map(function(r,i){return row(r,i,false)}).join('')+(out.length?'<div class="msep">순위 외 · 미참여 '+out.length+'명</div>'+out.map(function(r){return row(r,0,true)}).join(''):'')+(list.length?'':'<p class="sub" style="padding:10px;margin:0">해당하는 길드원이 없어요.</p>'+(st.q.trim()?'<p style="padding:0 10px 12px;margin:0">'+mkkA(st.q.trim(),'‘'+st.q.trim()+'’ mkk.gg에서 찾기 ↗')+'</p>':''));fitNames()}
-$('gsel').onclick=function(e){var b=e.target.closest('button');if(b){st.g=b.getAttribute('data-g');render()}};
-$('ssel').onclick=function(e){var b=e.target.closest('button');if(b){st.s=b.getAttribute('data-s');render()}};
-function pct(c,p){if(c==null||p==null||!p)return null;return (c-p)/p*100}
-function pf(v){if(v==null)return '';return (v>0?'+':'')+(Math.abs(v)>=100?Math.round(v):v.toFixed(1))+'%'}
-function pcl(v){return v==null||Math.abs(v)<0.05?'':v>0?'up':'dn'}
-function prevIdx(a,i){for(var j=i-1;j>=0;j--)if(a[j]!=null)return j;return -1}
-var CA='#c9733d',CB='#4f86c6';
-function mini(ttl,a,col,b,bn,an){var W=320,H=150,L=12,R2=12,T=22,B=34,n=a.length,v=a.concat(b||[]).filter(function(x){return x!=null});
-  if(!v.length)return '<div class="mini"><h4>'+ttl+'</h4><p class="sub">기록이 없어요.</p></div>';
-  var lo=Math.min.apply(0,v),hi=Math.max.apply(0,v),pd=(hi-lo)*.15||hi*.1||1,y0=lo-pd,y1=hi+pd;
-  function X(i){return n<2?W/2:L+14+i/(n-1)*(W-L-R2-28)}function Y(x){return T+(y1-x)/((y1-y0)||1)*(H-T-B)}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+ttl+' 주차별 점수">';
-  s+='<line class="gl" x1="'+L+'" x2="'+(W-R2)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#e2d6c2"/>';
-  D.hw.forEach(function(l,i){var p=l.split(' ');if(n>8&&i%2&&i!==n-1)return;s+='<text class="ax" x="'+X(i)+'" y="'+(H-20)+'" font-size="9" text-anchor="middle" fill="#76685a">'+esc(p[0])+'</text><text class="ax" x="'+X(i)+'" y="'+(H-8)+'" font-size="9" text-anchor="middle" fill="#76685a">'+esc(p[1]||'')+'</text>'});
-  function line(arr,c,dash,lab){var pts=arr.map(function(x,i){return x==null?null:[X(i),Y(x)]}).filter(Boolean);
-    if(pts.length>1)s+='<polyline points="'+pts.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.4"'+(dash?' stroke-dasharray="6 4"':'')+'/>';
-    arr.forEach(function(x,i){if(x==null)return;s+='<circle cx="'+X(i)+'" cy="'+Y(x)+'" r="3.8" fill="'+c+'"/>';if(!lab)return;var j=prevIdx(arr,i);if(j<0)return;var g=pct(x,arr[j]);if(g==null)return;
-      s+='<text class="'+pcl(g)+'" x="'+X(i)+'" y="'+(Y(x)-8)+'" font-size="9.5" font-weight="700" text-anchor="middle" fill="#76685a">'+pf(g)+'</text>'})}
-  line(a,col,false,!b);if(b)line(b,CB,true,false);
-  var lg=b?'<div class="lg" style="margin-top:2px"><span><i style="background:'+col+'"></i>'+esc(an)+'</span><span><i style="background:'+CB+'"></i>'+esc(bn)+' (점선)</span></div>':'';
-  return '<div class="mini"><h4>'+ttl+'</h4>'+s+'</svg>'+lg+'</div>'}
-function kpi(lbl,a,sa){var i=a.length-1;while(i>=0&&a[i]==null)i--;if(i<0)return '<div><small>'+lbl+'</small><strong>–</strong></div>';
-  var j=prevIdx(a,i),f=0;while(f<a.length&&a[f]==null)f++;var g1=j>=0?pct(a[i],a[j]):null,g2=f<i?pct(a[i],a[f]):null;
-  return '<div><small>'+lbl+' · '+esc(D.hw[i])+'</small><strong>'+esc(sa[i])+'</strong><em>직전 참여 대비 <span class="pt '+pcl(g1)+'">'+(g1==null?'–':pf(g1))+'</span></em><em>첫 기록('+esc(D.hw[f])+') 대비 <span class="pt '+pcl(g2)+'">'+(g2==null?'–':pf(g2))+'</span></em></div>'}
-function cellH(a,sa,i){if(a[i]==null)return '<span class="sub">–</span>';var j=prevIdx(a,i),g=j>=0?pct(a[i],a[j]):null;return esc(sa[i])+(g==null?'':'<small class="pt '+pcl(g)+'">'+pf(g)+'</small>')}
-function last(a){for(var i=a.length-1;i>=0;i--)if(a[i]!=null)return i;return -1}
-function avgG(a){var gs=[];a.forEach(function(x,i){var j=prevIdx(a,i);if(x!=null&&j>=0){var g=pct(x,a[j]);if(g!=null)gs.push(g)}});return gs.length?gs.reduce(function(p,c){return p+c},0)/gs.length:null}
-function cmpRow(lbl,A,Bm,k,sk){var ia=last(A.h[k]),ib=last(Bm.h[k]),va=ia>=0?A.h[k][ia]:null,vb=ib>=0?Bm.h[k][ib]:null;
-  var win=va!=null&&vb!=null?(va>vb?'a':vb>va?'b':''):'',ga=avgG(A.h[k]),gb=avgG(Bm.h[k]);
-  function c(v,s2,w,g){return '<td class="num'+(w?' win':'')+'">'+(v==null?'–':esc(s2))+'<small style="display:block">평균 상승 <span class="pt '+pcl(g)+'">'+(g==null?'–':pf(g))+'</span></small></td>'}
-  var diff=va!=null&&vb!=null&&Math.min(va,vb)>0?Math.round(Math.max(va,vb)/Math.min(va,vb)*100-100):null;
-  return '<tr><th>'+lbl+'<small style="display:block;font-weight:400">'+(diff==null?'':'차이 '+diff+'%')+'</small></th>'+c(va,ia>=0?A.h[k+'s'][ia]:'',win==='a',ga)+c(vb,ib>=0?Bm.h[k+'s'][ib]:'',win==='b',gb)+'</tr>'}
-function mkkA(n,t){return '<a class="mkk" href="'+esc('https://mkk.gg/char/scania1/'+encodeURIComponent(n))+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>'}
-function openM(r,cmp){var h=r.h;$('dT').innerHTML=esc(r.n)+tag(r.g);var B2=cmp!=null?D.rows[cmp]:null;
-  var opts='<option value="">다른 길드원과 비교하기…</option>'+D.rows.map(function(x,i){return x!==r&&x.h?'<option value="'+i+'"'+(i===cmp?' selected':'')+'>'+esc(x.n)+' ('+esc(x.g)+')</option>':''}).join('');
-  var sel='<label class="cmpsel"><span>비교</span><select id="cmpS" aria-label="비교할 길드원">'+opts+'</select></label>';
-  var out;
-  if(B2){var hb=B2.h;
-    var rows=function(k){var t='';for(var i=D.hw.length-1;i>=0;i--){if(h[k][i]==null&&hb[k][i]==null)continue;t+='<tr><td>'+esc(D.hw[i])+'</td><td class="num">'+cellH(h[k],h[k+'s'],i)+'</td><td class="num">'+cellH(hb[k],hb[k+'s'],i)+'</td></tr>'}return t};
-    var th='<thead><tr><th>주차</th><th class="num" style="color:'+CA+'">'+esc(r.n)+'</th><th class="num" style="color:'+CB+'">'+esc(B2.n)+'</th></tr></thead>';
-    out='<table class="ht cmpt"><thead><tr><th></th><th class="num" style="color:'+CA+'">'+esc(r.n)+'</th><th class="num" style="color:'+CB+'">'+esc(B2.n)+'</th></tr></thead><tbody>'
-      +'<tr><th>전투력</th><td class="num">'+esc(r.pS)+'</td><td class="num">'+esc(B2.pS)+'</td></tr>'+cmpRow('토벌전',r,B2,'r')+cmpRow('대항전',r,B2,'w')+'</tbody></table>'
-      +mini('토벌전 점수',h.r,CA,hb.r,B2.n,r.n)+mini('대항전 점수',h.w,CA,hb.w,B2.n,r.n)
-      +'<h4 style="margin:6px 0 2px;font-size:14px">토벌전 주차별</h4><table class="ht">'+th+'<tbody>'+rows('r')+'</tbody></table>'
-      +'<h4 style="margin:14px 0 2px;font-size:14px">대항전 주차별</h4><table class="ht">'+th+'<tbody>'+rows('w')+'</tbody></table>'
-      +'<p class="sub" style="margin-top:8px;font-size:12px">최근 점수 기준으로 더 높은 쪽을 굵게 표시해요. 평균 상승은 주마다 직전 참여 주 대비 상승률을 평균낸 값이에요.</p>';
-  }else{
-    var rows1='';for(var i=D.hw.length-1;i>=0;i--){if(h.r[i]==null&&h.w[i]==null)continue;rows1+='<tr><td>'+esc(D.hw[i])+'</td><td class="num">'+cellH(h.r,h.rs,i)+'</td><td class="num">'+cellH(h.w,h.ws,i)+'</td></tr>'}
-    out='<div class="kp">'+kpi('토벌전',h.r,h.rs)+kpi('대항전',h.w,h.ws)+'</div>'+mini('토벌전 점수',h.r,CA)+mini('대항전 점수',h.w,'#5c7d93')
-      +'<table class="ht"><thead><tr><th>주차</th><th class="num">토벌전</th><th class="num">대항전</th></tr></thead><tbody>'+rows1+'</tbody></table><p class="sub" style="margin-top:8px;font-size:12px">상승률은 바로 전에 참여한 주와 비교한 값이에요. 최근 '+D.hw.length+'주까지 보여요.</p>';
-  }
-  $('dB').innerHTML='<p style="margin:0 0 12px">'+mkkA(r.n,'mkk.gg에서 보기 ↗')+'</p>'+sel+out;
-  $('cmpS').onchange=function(e){openM(r,e.target.value===''?null:+e.target.value)};
-  if($('dlg').hidden){$('dlg').hidden=false;document.body.style.overflow='hidden';$('dX').focus()}}
-function closeM(){$('dlg').hidden=true;document.body.style.overflow=''}
-$('rows').onclick=function(e){var b=e.target.closest('.nmb');if(b)openM(D.rows[+b.getAttribute('data-i')])};
-$('dX').onclick=closeM;$('dlg').onclick=function(e){if(e.target===$('dlg'))closeM()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('dlg').hidden)closeM()});
-$('q').oninput=function(e){st.q=e.target.value;render()};
-function fitNames(){var box=$('rows').parentNode;box.style.removeProperty('--nf');box.style.removeProperty('--vf');
-  function fit(sel,prop){var els=[].slice.call(box.querySelectorAll(sel));if(!els.length)return;var f=parseFloat(getComputedStyle(els[0]).fontSize);
-    while(f>9&&els.some(function(el){return el.scrollWidth>el.clientWidth+1})){f-=.5;box.style.setProperty(prop,f+'px')}}
-  fit('.mn b,.mn .nmb','--nf');fit('.mv','--vf')}
-window.addEventListener('resize',fitNames);
-(function(){var cnt={};D.rows.forEach(function(r){if(r.j)cnt[r.j]=(cnt[r.j]||0)+1});
-  $('jsel').innerHTML='<option value="">전체 직업</option>'+Object.keys(cnt).sort(function(a,b){return a.localeCompare(b,'ko')}).map(function(j){return '<option value="'+esc(j)+'">'+esc(j)+' ('+cnt[j]+'명)</option>'}).join('');
-  $('jsel').onchange=function(e){st.j=e.target.value;e.target.classList.toggle('on',!!st.j);render()}})();
-render();setView(view)}
-(function(){var Rt=document.documentElement,bs=[].slice.call(document.querySelectorAll('.thmset button'));function paint(){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===Rt.dataset.theme))})}paint();
-function swapT(R,t,btn,done){if(R.dataset.theme===t)return;var go=function(){R.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}done()};var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){go();return}R.classList.add('thx');go();setTimeout(function(){R.classList.remove('thx')},750)}
-bs.forEach(function(b){b.onclick=function(){swapT(Rt,b.getAttribute('data-t'),b,paint)}})})();
-fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(run).catch(function(){document.getElementById('msg').textContent='결과를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'});
-</script>
-
-</body></html>
+<script src="growth.js"></script>
+<script src="stats.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

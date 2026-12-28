@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>관리자 센터 · 우삐뽀</title>
+  <script src="/account.js"></script>
+  <link rel="icon" href="/assets/uppibbo.svg">
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/account.css">
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body data-page="admin" class="console desk">
+  <aside class="rail"></aside>
+  <main class="inner">
+    <header class="page-head">
+      <h1>관리자 센터</h1>
+      <span class="local">로컬 저장</span>
+      <div class="mode-slot"></div>
+    </header>
+    <div id="alert" class="callout" role="alert" hidden></div>
+    <div id="loading" role="status">관리 정보를 불러오고 있어요.</div>
+    <div id="panel" hidden>
+      <nav id="menu" aria-label="관리 메뉴">
+        <a href="#roster">길드원 관리</a>
+        <a href="#scores">점수 현황</a>
+        <a href="#csv">명단 CSV</a>
+        <a href="#history">변경 이력</a>
+        <a href="#settings">접속 설정</a>
+      </nav>
+      <aside class="callout" id="setup" hidden>
+        <span id="setupText"></span><a href="#settings">비밀번호 설정하기 →</a>
+      </aside>
+      <section id="directory">
+        <div id="guilds" role="group" aria-label="길드 선택"></div>
+        <div class="sheet">
+          <header class="line"><h2 id="title"></h2><button type="button" id="add" class="primary">＋ 길드원 등록</button>
+            <a id="gotoRank" class="secondary" href="/#rank">랭킹 보기 ↗</a>
+          </header>
+          <p id="scoreNote" class="note"></p>
+          <div class="filters">
+            <input type="search" id="query" placeholder="닉네임 또는 직업 검색" aria-label="닉네임 또는 직업 검색">
+            <select id="status" aria-label="재적 상태"><option value="active">활동 중</option><option value="retired">탈퇴</option></select>
+            <select id="rosterOrder" aria-label="길드원 정렬">
+              <option value="original">기본 순서</option>
+              <option value="power">전투력 높은 순</option>
+              <option value="weak">전투력 낮은 순</option>
+              <option value="level">레벨 높은 순</option>
+              <option value="name">닉네임순</option>
+            </select>
+            <span id="count" aria-live="polite"></span>
+          </div>
+          <div class="scroll"><table><thead id="heads"></thead><tbody id="people"></tbody></table></div>
+          <div id="empty" hidden>해당하는 길드원이 없어요.</div>
+        </div>
+      </section>
+      <section id="csv" class="sheet" hidden>
+        <header class="line"><h2>명단 일괄 등록</h2><a id="sample" download="우삐뽀-명단.csv" class="secondary">양식 받기 ↓</a></header>
+        <p class="note">같은 닉네임은 정보를 수정하고 처음 보는 닉네임은 등록해요. 파일에 없는 길드원과 주간 점수는 그대로 유지돼요.</p>
+        <label class="upload">명단 CSV 선택 <small>UTF-8 · 최대 400명</small><input type="file" id="file" accept=".csv,text/csv"></label>
+        <p class="note">길드, 닉네임, 직업, 레벨, 전투력 순서로 입력해 주세요. 전투력은 단위가 없는 정수로 적어 주세요.</p>
+        <p id="csvError" class="form-error" role="alert"></p>
+        <div id="preview" hidden>
+          <div class="line"><h3 id="previewCount"></h3><button id="apply" type="button" class="primary">명단 반영</button></div>
+          <div class="scroll"><table><thead><tr><th>작업</th><th>변경 전</th><th>변경 후</th></tr></thead><tbody id="changes"></tbody></table></div>
+        </div>
+      </section>
+      <section id="history" class="sheet" hidden>
+        <h2>변경 이력</h2>
+        <p class="note">최근 120건을 최신순으로 표시해요. 비밀번호는 이력에 남기지 않아요.</p>
+        <div id="log"></div>
+      </section>
+      <section id="settings" class="sheet" hidden>
+        <h2>접속 설정</h2>
+        <p class="note">길드원과 운영진은 각자 안내받은 공용 비밀번호로 로그인해요. 세 길드가 함께 사용해요.</p>
+        <div id="roles"></div>
+        <p class="note">비밀번호를 변경하면 해당 권한으로 로그인한 모든 기기에서 로그아웃돼요. 계산기는 로그인 없이 이용할 수 있어요.</p>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form class="admin-form" id="editForm" method="post">
+      <h2 id="editTitle"></h2>
+      <div id="fields" class="admin-form"></div>
+      <p id="formError" role="alert" class="form-error"></p>
+      <div class="buttons"><button class="secondary" type="button" id="cancel">취소</button><button type="submit" id="save" class="primary">저장</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script src="/admin.js"></script>
+</body>
+</html>
