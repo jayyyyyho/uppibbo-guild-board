@@ -1,5 +1,6 @@
 """실제 홈페이지와 분리된 임시 DB에서만 실행하는 기능 테스트."""
 from contextlib import closing
+from datetime import datetime, timedelta
 from http.client import HTTPConnection
 import json
 from pathlib import Path
@@ -112,10 +113,15 @@ class LocalTest(unittest.TestCase):
         self.setup_admin()
         original=self.call("/api/board")["data"]
         before=self.call("/api/admin")
-        self.assertEqual(len(before["roster"]),90)
-        self.assertEqual([x["n"] for x in before["summary"]],[30,30,30])
-        self.assertEqual([x["p"] for x in before["summary"]],[30,31,29])
-        m=before["roster"][0]
+        source=json.loads((app.ROOT/"data.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(before["roster"]),len(source["mem"]))
+        expected={g:sum(x["g"]==g for x in source["mem"]) for g in source["guilds"]}
+        self.assertEqual({x["g"]:x["n"] for x in before["summary"]},expected)
+        for group in before["summary"]:
+            participants=sum(x["g"]==group["g"] and (x["r"] is not None or x["w"] is not None)
+                             for x in source["rows"])
+            self.assertEqual(group["p"],participants)
+        m=next(x for x in before["roster"] if x["lv"] is not None and x["g"]=="우화")
         moved=dict(m,original=m["n"],g="보라")
         self.edit("member",moved)
         self.edit("member",moved,409,version=before["revision"])
@@ -125,7 +131,10 @@ class LocalTest(unittest.TestCase):
         self.edit("member",dict(n="샘플",j="비숍",g="우화",p="987654321987654321",lv=111))
         after=self.call("/api/admin")
         self.assertEqual(after["roster"][-1]["p"],"987654321987654321")
-        self.assertEqual([x["n"] for x in after["summary"]],[30,31,30])
+        expected[m["g"]]-=1
+        expected["삐약단"]+=1
+        expected["우화"]+=1
+        self.assertEqual({x["g"]:x["n"] for x in after["summary"]},expected)
         self.assertEqual(self.call("/api/board")["data"]["rows"],original["rows"])
         self.assertEqual(before["updated"],after["updated"])
         for op in ("score","ranks","week"):
@@ -164,12 +173,16 @@ class LocalTest(unittest.TestCase):
             with self.assertRaises(Problem):
                 score_sync.sync(f,self.path,True)
             self.assertEqual(old,self.call("/api/admin"))
-        draft["updated"]="2026.12.20 09:00"
+        fmt="%Y.%m.%d %H:%M"
+        original_time=datetime.strptime(draft["updated"],fmt)
+        newer=(original_time+timedelta(minutes=1)).strftime(fmt)
+        draft["updated"]=(original_time-timedelta(minutes=1)).strftime(fmt)
         check_bad()
-        draft["updated"]="2026.12.22 09:00"
-        draft["rows"][0]["r"]+=1
+        draft["updated"]=newer
+        i=next(i for i,r in enumerate(draft["rows"]) if r["r"] is not None)
+        draft["rows"][i]["r"]+=1
         check_bad()
-        draft["rows"][0]["h"]["r"][-1]=draft["rows"][0]["r"]
+        draft["rows"][i]["h"]["r"][-1]=draft["rows"][i]["r"]
         draft["gsum"][0]["p"]+=1
         check_bad()
         draft["gsum"][0]["p"]-=1
@@ -177,16 +190,16 @@ class LocalTest(unittest.TestCase):
         changed,expected=score_sync.sync(f,self.path)
         self.assertTrue(changed)
         self.assertEqual(self.call("/api/admin"),old)
-        draft["updated"]="2026.12.22 09:01"
+        draft["updated"]=(original_time+timedelta(minutes=2)).strftime(fmt)
         f.write_text(dump(draft))
         with self.assertRaises(Problem):
             score_sync.sync(f,self.path,True,expected)
-        draft["updated"]="2026.12.22 09:00"
+        draft["updated"]=newer
         f.write_text(dump(draft))
         self.assertTrue(score_sync.sync(f,self.path,True,expected)[0])
         new=self.call("/api/admin")
         self.assertEqual(old["roster"],new["roster"])
-        self.assertEqual(new["scores"][0]["r"],str(draft["rows"][0]["r"]))
+        self.assertEqual(new["scores"][i]["r"],str(draft["rows"][i]["r"]))
         self.assertEqual(new["history"][0]["action"],"점수 반영")
         self.assertTrue(new["synced"])
         self.assertFalse(score_sync.sync(f,self.path,True)[0])

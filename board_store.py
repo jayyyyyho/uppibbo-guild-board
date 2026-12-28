@@ -59,13 +59,14 @@ def guild(data, g):
     return g
 
 
-def normalize_member(data, fields):
+def normalize_member(data, fields, *, allow_unknown_level=False):
     job = text(fields.get("j"), "직업", 22)
     group = next((k for k,v in GROUPS.items() if job in v), None)
     if not group:
         raise Problem("직업 목록에 있는 이름을 선택해 주세요.")
+    level = None if allow_unknown_level and fields["lv"] is None else number(fields.get("lv"), "레벨", 999)
     return {"n":text(fields.get("n"), "닉네임", 24), "g":guild(data, fields.get("g")),
-            "j":job, "gr":group, "lv":number(fields.get("lv"), "레벨", 999),
+            "j":job, "gr":group, "lv":level,
             "p":number(fields.get("p"), "전투력")}
 
 

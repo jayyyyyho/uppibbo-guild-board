@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import build_preview as preview
+from board_store import Problem
 
 
 class PreviewTest(unittest.TestCase):
@@ -54,6 +55,23 @@ class PreviewTest(unittest.TestCase):
         self.assertEqual(json.loads((self.out / "data.json").read_text(encoding="utf-8"))["when"], "새 주차")
         self.assertFalse((self.out / ".local").exists())
         self.assertEqual((self.out / "admin.js").read_bytes(), (root / "preview/admin.js").read_bytes())
+
+    def test_missing_history_and_level(self):
+        source = json.loads((preview.ROOT / "data.json").read_text(encoding="utf-8"))
+        row = source["rows"][0]
+        if row["r"] is not None or row["w"] is not None:
+            next(g for g in source["gsum"] if g["g"] == row["g"])["p"] -= 1
+        row.update(h=None, r=None, w=None, rS="", wS="")
+        source["mem"][0]["lv"] = None
+        path = self.base / "data.json"
+        path.write_text(json.dumps(source), encoding="utf-8")
+        preview.check_scores(path)
+        # 점수가 있는데 이력만 누락된 경우는 계속 거부한다.
+        row["r"] = 1
+        next(g for g in source["gsum"] if g["g"] == row["g"])["p"] += 1
+        path.write_text(json.dumps(source), encoding="utf-8")
+        with self.assertRaises(Problem):
+            preview.check_scores(path)
 
     def test_no_private_or_stale_data(self):
         original = (preview.ROOT / "data.json").read_text(encoding="utf-8")

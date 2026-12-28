@@ -46,13 +46,17 @@ def validate(source):
         require(isinstance(r["j"],str) and amount(r["p"]) and isinstance(r["m"],bool))
         for k in ("pS","rS","wS"):
             require(r[k] is None or isinstance(r[k],str))
+        require(set(r) == {"n","g","j","p","pS","m","r","w","rS","wS","h"})
+        # 새로 합류해 두 종목 모두 참여 이력이 없으면 수집기가 h를 null로 보낸다.
+        if r["h"] is None:
+            require(all(r[k] is None and r[k+"S"] in (None, "") for k in ("r", "w")))
+            continue
         for k in ("r","w"):
             history, formatted = r["h"][k], r["h"][k+"s"]
             require(isinstance(history,list) and isinstance(formatted,list) and len(history)==len(formatted)==count)
             require(all(map(amount,history)) and r[k]==history[-1] and amount(r[k]))
             require(all(v is None or isinstance(v,str) for v in formatted))
             require(r[k+"S"]==formatted[-1])
-        require(set(r) == {"n","g","j","p","pS","m","r","w","rS","wS","h"})
         require(set(r["h"]) == {"r","w","rs","ws"})
     require(sorted(s["g"] for s in source["gsum"]) == sorted(GUILDS))
     for s in source["gsum"]:
@@ -87,7 +91,7 @@ def load(path, initial=False):
             for g in GUILDS:
                 require(all(re.fullmatch(r"#[a-fA-F0-9]{6}",source["colors"][g][key])
                             for key in ("tint","text","bar")))
-            members=[normalize_member(source,m) for m in source["mem"]]
+            members=[normalize_member(source,m,allow_unknown_level=True) for m in source["mem"]]
             require(len({m["n"].casefold() for m in members})==len(members))
             board.update(v=1, guilds=GUILDS, colors=source["colors"], mem=members,
                          title=source["title"], gn=list(GROUPS))

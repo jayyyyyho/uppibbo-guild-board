@@ -60,7 +60,7 @@
       const scoreCell=(key,label)=>'<td data-label="'+label+'">'+(m[key]==null?'미참여':esc(m[key+'S']||fullNumber(m[key])))+'</td>';
       return '<tr><td><span class="guild" data-g="'+esc(m.g)+'">'+esc(m.g)+'</span></td><td><b>'+esc(m.n)+'</b><small>'+
         esc(m.j)+'</small></td>'+
-        (scores?scoreCell('r','토벌전')+scoreCell('w','대항전'):'<td data-label="전투력" title="'+fullNumber(m.p)+'">'+power(m.p)+'</td><td data-label="레벨">'+esc(m.lv)+'</td>')+'</tr>';
+        (scores?scoreCell('r','토벌전')+scoreCell('w','대항전'):'<td data-label="전투력" title="'+fullNumber(m.p)+'">'+power(m.p)+'</td><td data-label="레벨">'+esc(m.lv??'미기록')+'</td>')+'</tr>';
     }).join('');
     el('empty').hidden=matched.length>0;
   }

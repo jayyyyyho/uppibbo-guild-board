@@ -29,6 +29,14 @@ def check_scores(path):
         if set(item) != set(names):
             raise ValueError("공개 점수표에 허용되지 않은 항목이 있어요. data.json을 확인해 주세요.")
 
+    if "match" in source:
+        # 새 수집기에는 길드별 주차 정보도 포함된다.
+        keys(source["match"], board["guilds"])
+        for item in source["match"].values():
+            keys(item, ("n", "l"))
+            if not score_sync.amount(item["n"]) or not isinstance(item["l"], str):
+                raise ValueError("길드별 주차 정보를 확인해 주세요.")
+        board["match"] = source["match"]
     keys(source, board)
     for member in source["mem"]:
         keys(member, ("n", "g", "j", "gr", "lv", "p"))
