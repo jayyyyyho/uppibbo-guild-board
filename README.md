@@ -1,20 +1,23 @@
 # 우삐뽀 길드 홈페이지
 
-우화·삐약단·보라 세 길드를 한곳에서 확인하는 로컬 검토용 복사본입니다. 이 사본의 변경 사항은 원본 홈페이지와 운영 데이터에 자동으로 반영되지 않습니다. Python 표준 라이브러리만 사용합니다.
+우화·삐약단·보라 세 길드의 [공유 홈페이지](https://jayyyyyho.github.io/uppibbo-guild-board/)입니다. 로그인 없이 길드 현황, 점수 랭킹, 성장 분석과 계산기를 이용할 수 있습니다. 이 사본의 변경 사항은 원본 Vercel 홈페이지에 자동으로 반영되지 않습니다.
 
-## 설치 없이 미리보기
+## 명단과 점수 갱신하기
 
-[공유 링크](https://jayyyyyho.github.io/uppibbo-guild-board/)에서 대시보드, 점수 랭킹, 성장 분석과 계산기를 확인할 수 있습니다. [관리자 센터](https://jayyyyyho.github.io/uppibbo-guild-board/admin.html)는 공개 명단과 점수 조회만 지원합니다.
+명단과 주간 점수는 기존 Claude 아티팩트에서 관리합니다. 공유 홈페이지는 `data.json` 한 파일에서 두 정보를 함께 읽습니다. 사이트에 관리자 계정을 만들거나 별도 데이터베이스를 연결할 필요가 없습니다.
 
-1. 두 사람 모두 [이 사본의 main](https://github.com/jayyyyyho/uppibbo-guild-board/tree/main)에 변경을 저장하거나, 이 사본의 main을 대상으로 수정 제안을 병합합니다. 다른 브랜치에서 작업 중인 내용은 공개 화면에 반영되지 않습니다.
-2. [우삐뽀 미리보기 실행 기록](https://github.com/jayyyyyho/uppibbo-guild-board/actions/workflows/pages.yml)에서 자동 검사와 배포 결과를 확인합니다. 검사에 실패하면 직전 공개 화면이 유지됩니다. 문제를 고쳐 main에 올리면 다시 실행됩니다.
-3. 배포가 성공하면 같은 공유 링크를 새로고침합니다. 이전 gh-pages 브랜치를 따로 수정할 필요가 없습니다.
+1. Claude에서 명단과 점수를 확인한 뒤 세 길드 통합 `data.json`을 내보냅니다. **공개 가능한 자료만** 사용하고 계정 정보, 연락처, 내부 메모는 넣지 마세요.
+2. [이 사본의 main](https://github.com/jayyyyyho/uppibbo-guild-board/tree/main)에서 **Add file → Upload files**를 누르고 기존 `data.json`과 같은 위치에 같은 이름으로 올립니다. **Commit changes**로 main에 저장합니다.
+3. [우삐뽀 미리보기 실행 기록](https://github.com/jayyyyyho/uppibbo-guild-board/actions/workflows/pages.yml)에서 자동 검사와 배포 결과를 확인합니다. 검사에 실패하면 직전 공개 화면이 유지됩니다. 문제를 고쳐 main에 올리면 다시 실행됩니다.
+4. 배포가 성공하면 [길드 현황](https://jayyyyyho.github.io/uppibbo-guild-board/#home)을 새로고침해 수집 시각과 주차를 확인합니다.
 
-화면과 계산기는 최상위 `index.html`, `board.js`, `growth.js`, `stats.js`와 스타일 파일을 공유합니다. 공개용 메뉴와 조회 전용 관리자 화면은 `preview/`에서 수정합니다. 새 이미지나 파일을 추가할 때는 `build_preview.py`의 공개 파일 목록에도 넣어 주세요.
+## 공개 화면 수정하기
 
-공유 링크의 점수를 갱신하려면 **공개할 수 있는** 세 길드 통합 `data.json`을 사본의 main에 올립니다. 로컬 수집이나 관리자 화면에서 저장한 내용은 자동으로 업로드되지 않습니다. 공개 파일에 계정 정보, 연락처, 내부 메모를 넣지 마세요. 운영 홈페이지는 별도로 관리합니다.
+화면과 계산기는 최상위 `index.html`, `board.js`, `growth.js`, `stats.js`와 스타일 파일을 공유합니다. 공개용 메뉴는 `preview/preview.js`에서 수정합니다. 새 이미지나 파일을 추가할 때는 `build_preview.py`의 공개 파일 목록에도 넣어 주세요. 사본의 main에 직접 저장하거나 수정 제안을 병합하면 자동으로 배포됩니다. 이전 gh-pages 브랜치를 따로 수정할 필요가 없습니다.
 
-## 내 컴퓨터에서 로그인과 저장 기능 사용하기
+## 선택 사항 · 로컬 테스트
+
+아래 내용은 로그인과 관리자 기능을 따로 시험할 때만 필요합니다. 로컬 서버는 Python 표준 라이브러리를 사용합니다. 테스트 중 바꾼 명단과 점수는 공유 홈페이지에 반영되지 않습니다.
 
 1. GitHub의 **Code → Download ZIP**으로 파일을 받아 새 폴더에 압축을 풀거나 Git으로 복제합니다. Python 3이 설치되어 있어야 합니다.
    - **Windows**에서 `Windows-Start.cmd`를 더블클릭합니다. 터미널에서는 `py -3 local_server.py --open`을 실행합니다.
@@ -39,7 +42,7 @@
 
 관리자 센터에서 바꾼 명단과 비밀번호, 반영한 점수는 각자 실행한 컴퓨터에만 저장됩니다. 작업 폴더의 `.local`은 공유하지 마세요. 이 저장소의 초기 자료인 `data.json`에는 원본에 공개된 길드 닉네임과 주간 점수가 들어 있습니다.
 
-## 점수 수집과 반영
+## 로컬 테스트용 점수 수집과 반영
 
 기존 수집 프로그램이 만든 **세 길드 통합 data.json**을 사용합니다. 이 복사본은 파일을 검사하고 로컬 홈페이지에 반영하는 부분을 담당합니다. 외부 게임 사이트에서 직접 점수를 가져오지 않습니다.
 

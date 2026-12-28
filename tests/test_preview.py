@@ -21,18 +21,21 @@ class PreviewTest(unittest.TestCase):
         preview.build(self.out, version="123456789abc")
         files = {p.relative_to(self.out).as_posix() for p in self.out.rglob("*") if p.is_file()}
         self.assertEqual(files, {*preview.SHARED, *preview.PREVIEW, ".nojekyll"})
-        for page in ("index.html", "admin.html"):
-            html = (self.out / page).read_text(encoding="utf-8")
-            self.assertIn('src="preview.js?v=123456789abc"', html)
-            self.assertIn("form-action 'none'", html)
-            for link in re.findall(r'(?:href|src)="([^"?#]+)', html):
-                if link != "./":
-                    self.assertIn(link, files)
+        self.assertEqual({name for name in files if name.endswith(".html")}, {"index.html"})
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('src="preview.js?v=123456789abc"', html)
+        self.assertIn("form-action 'none'", html)
+        for link in re.findall(r'(?:href|src)="([^"?#]+)', html):
+            if link != "./":
+                self.assertIn(link, files)
+        for section in ("home", "rank", "growth", "calc"):
+            self.assertIn(f'href="#{section}"', html)
         for filename in files:
-            self.assertNotIn(filename, {"account.js", "login.html", "login.js", "local_server.py"})
+            self.assertNotRegex(filename, r"(^|/)(account|admin|login|local_server)\.")
             if filename.endswith((".html", ".js")):
                 text = (self.out / filename).read_text(encoding="utf-8")
-                for forbidden in ("/api/", "Uppi.request(", 'type="password"', 'id="editForm"', 'id="save"'):
+                for forbidden in ("/api/", "Uppi.request(", 'type="password"', 'id="editForm"', 'id="save"',
+                                  "관리자 센터", "계정 메뉴", "로그인", "admin.html", "login.html"):
                     self.assertNotIn(forbidden, text, filename)
         self.assertEqual((self.out / "data.json").read_bytes(), (preview.ROOT / "data.json").read_bytes())
 
@@ -45,6 +48,8 @@ class PreviewTest(unittest.TestCase):
         (root / ".local").mkdir()
         (root / ".local/test.sqlite3").touch()
         (root / "admin.js").write_text("local-only")
+        (root / "preview/admin.html").write_text("old-preview")
+        (root / "preview/admin.js").write_text("old-preview")
         with (root / "board.js").open("a", encoding="utf-8") as js:
             js.write("\n// 새 화면\n")
         data = json.loads((root / "data.json").read_text(encoding="utf-8"))
@@ -54,7 +59,8 @@ class PreviewTest(unittest.TestCase):
         self.assertIn("새 화면", (self.out / "board.js").read_text(encoding="utf-8"))
         self.assertEqual(json.loads((self.out / "data.json").read_text(encoding="utf-8"))["when"], "새 주차")
         self.assertFalse((self.out / ".local").exists())
-        self.assertEqual((self.out / "admin.js").read_bytes(), (root / "preview/admin.js").read_bytes())
+        self.assertFalse((self.out / "admin.html").exists())
+        self.assertFalse((self.out / "admin.js").exists())
 
     def test_missing_history_and_level(self):
         source = json.loads((preview.ROOT / "data.json").read_text(encoding="utf-8"))

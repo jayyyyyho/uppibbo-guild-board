@@ -8,13 +8,13 @@ import shutil
 import score_sync
 
 ROOT = Path(__file__).resolve().parent
-# 저장소 전체를 복사하지 않는다. 계정과 관리자 쓰기 코드는 공개 화면에서 사용하지 않는다.
+# 명단과 점수는 data.json으로만 갱신한다. 로컬 로그인과 관리자 화면은 배포하지 않는다.
 SHARED = (
-    "index.html", "board.js", "growth.js", "stats.js", "themes.css", "account.css",
-    "admin.css", "dashboard.css", "data.json", "assets/menu.svg", "assets/uppibbo.svg",
+    "index.html", "board.js", "growth.js", "stats.js", "themes.css",
+    "dashboard.css", "data.json", "assets/menu.svg", "assets/uppibbo.svg",
     "assets/meadow.webp", "assets/starlight.webp",
 )
-PREVIEW = ("admin.html", "admin.js", "preview.js", "preview.css")
+PREVIEW = ("preview.js",)
 POLICY = """<meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">"""
@@ -69,7 +69,7 @@ def page(html, version):
         raise ValueError("공개 화면의 문자 인코딩과 head 태그를 확인해 주세요.")
     html = html.replace(charset, charset + "\n" + POLICY)
     html = html.replace('src="account.js"', 'src="preview.js"')
-    html = html.replace("</head>", '<link rel="stylesheet" href="preview.css">\n</head>')
+    html = html.replace('<link rel="stylesheet" href="account.css">\n', '')
     if html.count('src="preview.js"') != 1:
         raise ValueError("미리보기 스크립트 연결을 확인해 주세요.")
     return re.sub(r'((?:href|src)="[\w./-]+\.(?:css|js))"', r'\1?v=' + version + '"', html)

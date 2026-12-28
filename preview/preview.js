@@ -17,8 +17,7 @@ const Uppi = (() => {
     rail.innerHTML = '<a href="./#portal" class="rail-logo" aria-label="우삐뽀 첫 화면"><img alt="우삐뽀" src="assets/uppibbo.svg"></a>'+
       '<nav aria-label="길드 메뉴">'+pages.map(([key,glyph,text])=>
         '<a href="./#'+key+'" data-section="'+key+'">'+icon(glyph)+'<span>'+text+'</span></a>').join('')+'</nav>'+
-      '<div class="account-actions"><a href="admin.html" data-section="admin">'+icon('gear')+'관리자 센터</a>'+
-      '<span class="demo-label">미리보기</span></div><div class="rail-scene" aria-hidden="true"></div>';
+      '<div class="rail-scene" aria-hidden="true"></div>';
     const slot = document.querySelector('.mode-slot');
     slot.innerHTML = '<button type="button" class="mode-btn">'+icon('moon')+icon('sun')+'</button>';
     const toggle=slot.querySelector('button');
@@ -53,9 +52,6 @@ const Uppi = (() => {
   }
 
   async function start(render) {
-    const menu = document.querySelector('.identity-links');
-    menu.setAttribute('aria-label','미리보기 메뉴');
-    menu.innerHTML = '<span class="demo-label">미리보기</span><a href="admin.html">관리자 센터</a>';
     try { render(await readBoard(), 'preview'); }
     catch {
       document.getElementById('app').hidden=true;

@@ -7,7 +7,6 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retur
 function tag(g){var c=D.colors[g]||{};return '<span class="g" style="background:'+c.tint+';color:'+c.text+'">'+esc(g)+'</span>'}
 function ch(v,p){if(!v||!p)return '';var d=p-v;return d>0?'<span class="ch up">▲'+d+'</span>':d<0?'<span class="ch dn">▼'+(-d)+'</span>':''}
 $('app').hidden=false;$('msg').hidden=true;$('families').textContent=D.guilds.join('  ·  ');
-if (role === 'member') $('vRank').querySelector('.sub').textContent='토벌전과 대항전은 주간 점수표의 소속을 기준으로 집계해요. 개인별 비교는 운영진 로그인 후 볼 수 있어요.';
 const period=(D.when||'').match(/^(.+?) +([(].+[)])$/);
 if(period) {
   const dates=document.createElement('span');

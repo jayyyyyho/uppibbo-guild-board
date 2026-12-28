@@ -45,8 +45,12 @@
   --header: #182140ea;
   --shade: 0 8px 18px #060d262b;
 }
+* {box-sizing:border-box;min-width:0}
 [hidden] {display:none!important}
+button,input,select,textarea {font:inherit;color:inherit}
+button:disabled {opacity:.5;cursor:wait}
 body {
+  margin:0;color:var(--ink);line-height:1.5;
   font-family: -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   letter-spacing:-.025em;
   min-height:100svh;

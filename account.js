@@ -44,7 +44,13 @@ const Uppi = (() => {
   }
 
   function mountAccount(info) {
-    const slot = document.querySelector('.identity-links');
+    const slot = document.createElement('div');
+    slot.className = 'identity-links';
+    slot.setAttribute('aria-label','계정 메뉴');
+    document.querySelector('.tools').prepend(slot);
+    if (info.role === 'member') {
+      document.querySelector('#vRank .sub').textContent='토벌전과 대항전은 주간 점수표의 소속을 기준으로 집계해요. 개인별 비교는 운영진 로그인 후 볼 수 있어요.';
+    }
     const link = (href,label) => {
       const anchor = document.createElement('a');
       anchor.href = href;
