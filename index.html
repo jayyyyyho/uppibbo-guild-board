@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script src="account.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우삐뽀 · 우화 · 삐약단 · 보라</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"><link rel="icon" href="assets/uppibbo.svg">
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><script src="preview.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>우삐뽀 · 길드 홈페이지 미리보기</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"><link rel="icon" href="assets/uppibbo.svg">
 <style>
 :root{--bg:#f5efe3;--card:#fffbf3;--ink:#3a2f25;--mute:#76685a;--line:#e2d6c2;--soft:#efe5d3;--up:#2f8f5b;--dn:#c2473a;--in:#fff;color-scheme:light}
 :root[data-theme=dark]{--bg:#111112;--card:#1c1c1e;--ink:#ededed;--mute:#a4a4aa;--line:#36363a;--soft:#2a2a2d;--up:#5cc58a;--dn:#ef6b5e;--in:#252528;color-scheme:dark}
@@ -96,10 +98,11 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 <link rel="stylesheet" href="themes.css">
 <link rel="stylesheet" href="account.css">
 <link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="preview.css">
 </head>
 <body data-page="portal" class="desk">
 <div class="scene" aria-hidden="true"><span></span></div>
-<p class="load" id="msg" role="status">이번 주 길드 기록을 불러오고 있어요.</p>
+<p class="load" id="msg" role="status">길드 기록을 불러오고 있어요.</p>
 <div id="app" hidden>
   <header class="top">
     <a class="brand" aria-label="우삐뽀 첫 화면" href="#portal"><img src="assets/uppibbo.svg" alt="우삐뽀"></a>
@@ -114,7 +117,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
       <a href="#calc"><svg aria-hidden="true"><use href="assets/menu.svg#calc"/></svg><strong>계산기</strong><span>주문서 비교와 공격력 환산</span></a>
     </nav>
     <div class="tools">
-      <div class="identity-links" aria-label="계정 메뉴"></div>
+      <div class="identity-links" aria-label="미리보기 메뉴"><span class="demo-label">미리보기</span><a href="admin.html">관리자 센터</a></div>
       <button id="scenery" type="button" aria-pressed="false" aria-label="배경만 보기" title="배경만 보기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m3.5 17 5-4 3 2.3 4-5L21 16"/></svg>
         <span>메뉴 보기</span>
@@ -129,12 +132,12 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
   <main class="wrap" hidden>
     <header class="page-head">
       <h1 id="ttl" tabindex="-1"></h1>
-      <div class="date-block"><svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#calendar"/></svg><p id="sub"></p></div>
+      <div class="date-block"><svg class="glyph" aria-hidden="true"><use href="assets/menu.svg#calendar"/></svg><p id="sub"></p></div>
       <div class="mode-slot"></div>
     </header>
     <div id="boardFilters">
       <div class="seg" id="gsel" role="group" aria-label="길드 선택"></div>
-      <span class="sync-time"><svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#clock"/></svg><span id="asOf"></span></span>
+      <span class="sync-time"><svg class="glyph" aria-hidden="true"><use href="assets/menu.svg#clock"/></svg><span id="asOf"></span></span>
     </div>
   <section id="vHome">
   <div class="hstats" id="hStats"></div>
@@ -161,7 +164,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
         </select>
       </header>
       <ol id="leaderList"></ol>
-      <button id="allLeaders">전체 랭킹 보기 <svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#right"/></svg></button>
+      <button id="allLeaders">전체 랭킹 보기 <svg class="glyph" aria-hidden="true"><use href="assets/menu.svg#right"/></svg></button>
     </section>
   </div>
   <div class="hgrid">

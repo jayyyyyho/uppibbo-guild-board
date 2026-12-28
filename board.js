@@ -1,18 +1,17 @@
-function run(D, role){
+function run(D){
 var st={g:'all',s:'r',q:'',j:''};
 function $(i){return document.getElementById(i)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function tag(g){var c=D.colors[g]||{};return '<span class="g" style="background:'+c.tint+';color:'+c.text+'">'+esc(g)+'</span>'}
 function ch(v,p){if(!v||!p)return '';var d=p-v;return d>0?'<span class="ch up">▲'+d+'</span>':d<0?'<span class="ch dn">▼'+(-d)+'</span>':''}
 $('app').hidden=false;$('msg').hidden=true;$('families').textContent=D.guilds.join('  ·  ');
-if (role === 'member') $('vRank').querySelector('.sub').textContent='토벌전과 대항전은 주간 점수표의 소속을 기준으로 집계해요. 개인별 비교는 운영진 로그인 후 볼 수 있어요.';
 const period=(D.when||'').match(/^(.+?) +([(].+[)])$/);
 if(period) {
   const dates=document.createElement('span');
   dates.textContent=period[2].slice(1,-1);
   $('sub').append(period[1]+' ',dates);
 } else $('sub').textContent=D.when||'';
-$('foot').textContent=D.updated ? D.updated+' 기준 · 이 컴퓨터에 저장된 기록' : '우삐뽀 · 우화 · 삐약단 · 보라';
+$('foot').textContent=D.updated ? D.updated+' 기준 · 공개 자료 미리보기' : '우삐뽀 · 우화 · 삐약단 · 보라';
 $('asOf').textContent=D.updated ? D.updated+' 수집' : '';
 $('gsel').innerHTML=['all'].concat(D.guilds).map(function(g){return '<button data-g="'+esc(g)+'">'+(g==='all'?'전체 길드':esc(g))+'</button>'}).join('');
 // 길드가 같은 순위를 기록해도 각 수치는 그래프 위에서 별도로 확인할 수 있다.
@@ -127,7 +126,7 @@ $('leaderList').onclick=e=>{
 };
 $('leaderEvent').onchange=drawLeaders;
 $('allLeaders').onclick=()=>seeRank(st.g,$('leaderEvent').value);
-{const ci=['cAtkA','cStatA','cAmpA','cAtkB','cStatB','cAmpB','cKStat','cKAmp'],CK='atk-calc',E=i=>document.getElementById(i);
+{const ci=['cAtkA','cStatA','cAmpA','cAtkB','cStatB','cAmpB','cKStat','cKAmp'],CK='uppibbo-demo-atk-calc',E=i=>document.getElementById(i);
   const map={cAtkA:'atkA',cStatA:'statA',cAmpA:'ampA',cAtkB:'atkB',cStatB:'statB',cAmpB:'ampB',cKStat:'kStat',cKAmp:'kAmp'};
   const nv=i=>{const n=Number(E(i).value.replace(/[,%\s]/g,''));return Number.isFinite(n)?n:null},cf=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
   const calc=()=>{const k={Atk:1,Stat:nv('cKStat'),Amp:nv('cKAmp')},t={};let bad=false;
@@ -143,7 +142,7 @@ $('allLeaders').onclick=()=>seeRank(st.g,$('leaderEvent').value);
   E('vCalc').addEventListener('input',()=>{calc();save()});
   E('cReset').onclick=()=>{ci.slice(0,6).forEach(i=>E(i).value='');calc();save()};calc()}
 {const $b=i=>document.getElementById(i),T={i:'주스탯(INT)',p:'INT %',d:'데미지 증폭 %',a:'공격력'};
-  const D={bSi:'76158',bSp:'338.1',bSf:'1690234',bSs:'3338.4',bSd:'124.4'},K='bishop-scroll-calc',S=Object.keys(D),O=['baA','biA','bdA','baB','biB','bdB'],ids=[...O,...S];
+  const D={bSi:'76158',bSp:'338.1',bSf:'1690234',bSs:'3338.4',bSd:'124.4'},K='uppibbo-demo-bishop-scroll-calc',S=Object.keys(D),O=['baA','biA','bdA','baB','biB','bdB'],ids=[...O,...S];
   const MAP={baA:'aA',biA:'iA',bdA:'dA',baB:'aB',biB:'iB',bdB:'dB',bSi:'si',bSp:'sp',bSf:'sf',bSs:'ss',bSd:'sd'};
   const LL=[['i',1000],['i',900],['i',500],['d',3],['d',2],['d',1],['a',5000],['a',2500],['a',1000]];
   const n=i=>$b(i).value===''?NaN:+$b(i).value,f=(x,d=0)=>x.toLocaleString('ko-KR',{maximumFractionDigits:d});
@@ -168,8 +167,8 @@ $('allLeaders').onclick=()=>seeRank(st.g,$('leaderEvent').value);
   $b('bRe').onclick=()=>{for(const i of S)$b(i).value=D[i];draw();save()};
   $b('bClr').onclick=()=>{for(const i of O)$b(i).value='';draw();save()};
   for(const i of S)$b(i).value=D[i];try{put(JSON.parse(localStorage.getItem(K)))}catch{};draw();
-  let cv='bish';try{cv=localStorage.getItem('calc-view')==='atk'?'atk':'bish'}catch{}
-  const show=v=>{cv=v;$b('cBish').hidden=v!=='bish';$b('cAtk').hidden=v!=='atk';document.querySelectorAll('.cseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===v)));try{localStorage.setItem('calc-view',v)}catch{}};
+  let cv='bish';try{cv=localStorage.getItem('uppibbo-demo-calc-view')==='atk'?'atk':'bish'}catch{}
+  const show=v=>{cv=v;$b('cBish').hidden=v!=='bish';$b('cAtk').hidden=v!=='atk';document.querySelectorAll('.cseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===v)));try{localStorage.setItem('uppibbo-demo-calc-view',v)}catch{}};
   document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>show(b.dataset.c));show(cv)}
 function fS(n){if(n==null||!isFinite(n))return '–';var U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(var k=0;k<U.length;k++)if(Math.abs(n)>=U[k][0]){var x=n/U[k][0];return (+x.toFixed(x>=100?0:x>=10?1:2)).toLocaleString('ko-KR')+U[k][1]}return String(Math.round(n))}
 let chosenGroup=null, chosenJob=null, shownGuild=null;
@@ -288,9 +287,9 @@ function showJobs(members) {
   ring.onclick=key.onclick=bars.onclick=pick;
   drawList();
 }
-const updateShell=Uppi.shell(role);
+const updateShell=Uppi.shell();
 const pages = new Map([...document.querySelectorAll('.destinations a')].map(a => [a.hash.slice(1), a]));
-const growth = role === 'officer' || role === 'admin' ? setupGrowth(D, openM) : null;
+const growth = setupGrowth(D, openM);
 let view;
 const scenery = $('scenery');
 function showScenery(active) {
@@ -306,7 +305,6 @@ window.addEventListener('keydown', e => {
 function setView() {
   const hash = location.hash.slice(1);
   view = pages.has(hash) ? hash : 'portal';
-  if (Uppi.gate(view, role)) return;
   showScenery(false);
   if (!$('dlg').hidden) closeM();
   if ($('statDetails').open) $('statDetails').close();
@@ -321,8 +319,8 @@ function setView() {
   }
   $('boardFilters').hidden = view === 'calc';
   $('ttl').textContent = pages.get(view)?.querySelector('strong').textContent || '';
-  document.title = '우삐뽀 · ' + ($('ttl').textContent || D.guilds.join(' · '));
-  if (role) render();
+  document.title = '우삐뽀 미리보기 · ' + ($('ttl').textContent || D.guilds.join(' · '));
+  render();
   if (view !== 'portal') $('ttl').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
@@ -369,7 +367,7 @@ function renderHome(){
     const mascot={'우화':'bunny','삐약단':'chick','보라':'cat'}[r.g];
     return '<div class="gcol" data-g="'+esc(r.g)+'"><div class="gt"><div><b>'+esc(r.g)+'</b>'+
       '<span>참여 '+r.p+'명<i> · </i><span>현원 '+r.n+'명</span></span></div>'+
-      '<svg class="mascot" aria-hidden="true"><use href="/assets/menu.svg#'+mascot+'"/></svg></div>'+
+      '<svg class="mascot" aria-hidden="true"><use href="assets/menu.svg#'+mascot+'"/></svg></div>'+
       summaryRow(r,'raid','토벌전',r.raidS,'r')+summaryRow(r,'war','대항전',r.warS,'w')+
       summaryRow(r,'train','수련장',null,null)+'</div>';
   }).join('');
@@ -476,6 +474,6 @@ $('jsel').onchange=e=>{
 };
 setView()}
 (function(){var Rt=document.documentElement,bs=[].slice.call(document.querySelectorAll('.thmset button'));function paint(){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===Rt.dataset.theme))})}paint();
-function swapT(R,t,btn,done){if(R.dataset.theme===t)return;var go=function(){R.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}done()};var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){go();return}R.classList.add('thx');go();setTimeout(function(){R.classList.remove('thx')},750)}
+function swapT(R,t,btn,done){if(R.dataset.theme===t)return;var go=function(){R.dataset.theme=t;try{localStorage.setItem('uppibbo-demo-theme',t)}catch(e){}done()};var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){go();return}R.classList.add('thx');go();setTimeout(function(){R.classList.remove('thx')},750)}
 bs.forEach(function(b){b.onclick=function(){swapT(Rt,b.getAttribute('data-t'),b,paint)}})})();
 Uppi.start(run);

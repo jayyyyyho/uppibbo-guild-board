@@ -293,7 +293,7 @@ body:not([data-page=portal]) .destinations span {display:none}
 body:not([data-page=portal]) .thmset {border:1px solid var(--line);box-shadow:none;background:var(--bg)}
 .wrap {max-width:1132px;padding:24px 16px 42px}
 .banner {
-  --cover:url("bg.jpg");
+  --cover:var(--art);
   position:relative;
   isolation:isolate;
   background:var(--mist);
@@ -305,8 +305,8 @@ body:not([data-page=portal]) .thmset {border:1px solid var(--line);box-shadow:no
   border:1px solid var(--edge);
   margin:0 0 20px;
 }
-[data-page=rank] .banner {--cover:url("bg2.jpg")}
-[data-page=calc] .banner {--cover:url("bg4.jpg")}
+[data-page=rank] .banner {--cover:var(--art)}
+[data-page=calc] .banner {--cover:var(--art)}
 [data-page=growth] .banner {--cover:var(--art)}
 .banner::after {
   content:"";position:absolute;inset:0 0 0 auto;width:min(67%,469px);z-index:-1;
