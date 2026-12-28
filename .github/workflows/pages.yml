@@ -1,0 +1,50 @@
+name: 우삐뽀 미리보기
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: uppibbo-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'jayyyyyho/uppibbo-guild-board' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: 공개 화면과 통계 검사
+        run: |
+          python3 -m unittest discover -s tests -p 'test_preview.py' -v
+          node --test tests/test_stats.js
+      - name: 읽기 전용 홈페이지 생성
+        run: |
+          python3 build_preview.py
+          for file in _site/*.js; do node --check "$file"; done
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: 공유 링크 갱신
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

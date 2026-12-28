@@ -1,4 +1,5 @@
 .local/
+_site/
 __pycache__/
 *.py[cod]
 *.sqlite*

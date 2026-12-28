@@ -1,0 +1,18 @@
+.demo-label {font-size:12px;font-weight:650;color:var(--mute);white-space:nowrap}
+.rail .demo-label {display:block;margin:9px 17px}
+.identity-links .demo-label {color:inherit}
+.desk #menu {justify-content:flex-start}
+.desk .callout a {white-space:nowrap}
+.desk #people td:nth-child(2) {overflow-wrap:anywhere;white-space:normal}
+@media(max-width:980px) {
+  .rail .demo-label {margin:0 6px;align-self:center}
+}
+@media(max-width:550px) {
+  .desk #menu {gap:26px}
+  .desk .filters #rosterOrder {width:145px}
+  .desk #people td:last-child {color:var(--mute)}
+}
+@media(max-width:380px) {
+  .identity-links .demo-label {display:none}
+  .identity-links a:nth-child(2) {padding:0;border:none;color:inherit}
+}

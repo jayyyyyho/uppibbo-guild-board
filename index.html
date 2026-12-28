@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script src="account.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우삐뽀 · 우화 · 삐약단 · 보라</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"><link rel="icon" href="assets/uppibbo.svg">
+<html lang="ko"><head>
+<meta charset="utf-8">
+<script src="account.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>우삐뽀 · 우화 · 삐약단 · 보라</title><meta name="description" content="우화·삐약단·보라 길드 주간 토벌전·대항전 결과"><link rel="icon" href="assets/uppibbo.svg">
 <style>
 :root{--bg:#f5efe3;--card:#fffbf3;--ink:#3a2f25;--mute:#76685a;--line:#e2d6c2;--soft:#efe5d3;--up:#2f8f5b;--dn:#c2473a;--in:#fff;color-scheme:light}
 :root[data-theme=dark]{--bg:#111112;--card:#1c1c1e;--ink:#ededed;--mute:#a4a4aa;--line:#36363a;--soft:#2a2a2d;--up:#5cc58a;--dn:#ef6b5e;--in:#252528;color-scheme:dark}
@@ -129,12 +132,12 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
   <main class="wrap" hidden>
     <header class="page-head">
       <h1 id="ttl" tabindex="-1"></h1>
-      <div class="date-block"><svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#calendar"/></svg><p id="sub"></p></div>
+      <div class="date-block"><svg class="glyph" aria-hidden="true"><use href="assets/menu.svg#calendar"/></svg><p id="sub"></p></div>
       <div class="mode-slot"></div>
     </header>
     <div id="boardFilters">
       <div class="seg" id="gsel" role="group" aria-label="길드 선택"></div>
-      <span class="sync-time"><svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#clock"/></svg><span id="asOf"></span></span>
+      <span class="sync-time"><svg class="glyph" aria-hidden="true"><use href="assets/menu.svg#clock"/></svg><span id="asOf"></span></span>
     </div>
   <section id="vHome">
   <div class="hstats" id="hStats"></div>
@@ -161,7 +164,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
         </select>
       </header>
       <ol id="leaderList"></ol>
-      <button id="allLeaders">전체 랭킹 보기 <svg class="glyph" aria-hidden="true"><use href="/assets/menu.svg#right"/></svg></button>
+      <button id="allLeaders">전체 랭킹 보기 <svg class="glyph" aria-hidden="true"><use href="assets/menu.svg#right"/></svg></button>
     </section>
   </div>
   <div class="hgrid">
