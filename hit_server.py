@@ -82,16 +82,25 @@ class Game:
             nickname = self.player(data)[0] if data.get("n") else None
             return self.db.call("ranking", n=nickname)
         name, guild = self.player(data)
+        browser = data.get("browser")
+        if not isinstance(browser,str) or not re.fullmatch(r"[0-9a-f]{32}",browser):
+            raise Failure("browser")
+        if op == "register":
+            monday = data.get("monday")
+            if type(monday) is not int:
+                raise Failure("week")
+            return self.db.call("register", n=name, browser=browser, monday=monday)
         if op == "start":
             goal = data.get("goal")
             if type(goal) is not int or not (3000 <= goal <= 5990 and goal % 10 == 0):
                 raise Failure("goal")
+            self.db.call("check", n=name, browser=browser)
             run = secrets.token_hex(16)
             with self.lock:
                 self.runs = {k:v for k,v in self.runs.items() if now-v[0] < 30}
                 if len(self.runs) >= 256:
                     raise Failure("busy",429)
-                self.runs[run] = (now, name, goal)
+                self.runs[run] = (now, name, goal, browser)
             return {"run":run}
         if op == "finish":
             run = data.get("run")
@@ -99,9 +108,9 @@ class Game:
                 raise Failure("round",409)
             with self.lock:
                 current = self.runs.get(run)
-                if not current or current[1] != name:
+                if not current or current[1] != name or current[3] != browser:
                     raise Failure("round",409)
-                began, _, goal = self.runs.pop(run)
+                began, _, goal, _ = self.runs.pop(run)
             if now-began >= 30:
                 raise Failure("round",409)
             ms = data.get("ms")
@@ -110,7 +119,7 @@ class Game:
             # 두 요청의 도착 시간과 실제 누른 시각 사이의 짧은 차이만 허용한다.
             if abs(ms-min(10000,(now-began)*1000)) > 180:
                 raise Failure("elapsed")
-            return self.db.call("finish", n=name, g=guild, run=run, goal=goal, ms=ms,
+            return self.db.call("finish", n=name, g=guild, run=run, goal=goal, ms=ms, browser=browser,
                                 meters=distance(goal,ms))
         raise Failure("operation",404)
 

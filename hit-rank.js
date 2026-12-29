@@ -1,11 +1,114 @@
 // 배포본에는 게임 함수의 공개 주소만 연결한다. 전용 로컬 실행기는 같은 출처를 쓴다.
 const hitEndpoint = document.currentScript.dataset.endpoint || './hit-rank';
+// 같은 브라우저에서 여러 탭을 동시에 열어도 쓰기 트랜잭션 하나만 번호를 만든다.
+function hitBrowser(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('uppibbo-hit',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('browser');
+    req.onerror=req.onblocked=()=>reject(new Error('storage'));
+    req.onsuccess=()=>{
+      const db=req.result;
+      const tx=db.transaction('browser','readwrite');
+      const store=tx.objectStore('browser');
+      const read=store.get('id');
+      let value;
+      read.onsuccess=()=>{
+        value=read.result;
+        if(!value){
+          value=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+          store.add(value,'id');
+        }
+      };
+      tx.oncomplete=()=>resolve(value);
+      tx.onabort=()=>reject(new Error('storage'));
+      db.close();
+    };
+  });
+}
 window.createUppiRank = function({root,$,node,content,dialog,panel,tabs,meters,guilds,members,player,practice}){
   root.classList.add('rank-enabled');
   $('history').querySelector('span').textContent='길드 랭킹';
   $('history').setAttribute('aria-label','길드 랭킹');
   const pick=node('button','닉네임 고르고 랭킹 참여 ›','hit-pick');
   pick.onclick=()=>$('player').click();
+  const gameSite='https://guild-board-gamma.vercel.app';
+  const onPages=location.origin==='https://jayyyyyho.github.io';
+  const weeklyKey='uppibbo-hit-weekly-v1';
+  function currentName(){
+    try{return HitRules.registration(JSON.parse(localStorage.getItem(weeklyKey)),Date.now());}
+    catch{return null;}
+  }
+  function remember(record){
+    if(!HitRules.registration(record,Date.now()))throw new Error('week');
+    localStorage.setItem(weeklyKey,JSON.stringify({n:record.n,monday:record.monday}));
+  }
+  const canStart=me=>!onPages&&currentName()===me.n;
+  function registeredPicker(select){
+    if(onPages){
+      const link=node('a','운영 홈페이지에서 랭킹 참여 ›','hit-join');
+      link.href=gameSite+'/#hit';
+      content.append(link);
+      return true;
+    }
+    const name=currentName();
+    if(!name)return false;
+    const me=members.find(p=>p.n===name);
+    const button=node('button',me?me.g+' · '+name+' 선택':name+' · 현재 명단에 없음','hit-join');
+    button.disabled=!me;
+    button.onclick=()=>choose(me,select);
+    content.append(button);
+    const reset=setTimeout(()=>{
+      if(button.isConnected&&dialog.open)$('player').click();
+    },HitRules.monday(Date.now())+604800000-Date.now()+100);
+    dialog.addEventListener('close',()=>clearTimeout(reset),{once:true});
+    return true;
+  }
+  function choose(me,select){
+    if(canStart(me))return select(me);
+    if(onPages||currentName())return $('player').click();
+    const monday=HitRules.monday(Date.now());
+    panel('이번 주 캐릭터 등록');
+    const card=node('div',null,'hit-confirm');
+    const face=node('canvas');
+    face.width=216;face.height=226;
+    const c=face.getContext('2d');c.translate(108,218);HitArt.fighter(c,me.type);
+    card.append(face,node('small',me.g),node('strong',me.n));
+    const warning=node('p');
+    warning.append('이번 주에는 이 브라우저에서 ',node('strong',me.n+' 캐릭터로만'),' 랭킹에 참여할 수 있어요.');
+    const note=node('p','매주 월요일 0시(한국 시간)에 다시 선택할 수 있어요. 마스코트 연습은 언제든 가능해요.','hit-info');
+    const msg=node('div',null,'hit-register-status');
+    msg.setAttribute('role','status');
+    const buttons=node('div',null,'hit-register-actions');
+    const back=node('button','다시 선택'), confirm=node('button','이 캐릭터로 등록');
+    back.onclick=()=>$('player').click();
+    confirm.onclick=async()=>{
+      if(confirm.disabled)return;
+      if(currentName()&&currentName()!==me.n)return $('player').click();
+      back.disabled=confirm.disabled=true;
+      msg.textContent='등록을 확인하고 있어요.';
+      try{
+        const browser=await hitBrowser();
+        const result=await request('register',{n:me.n,monday,browser});
+        remember(result);
+        if(dialog.open&&confirm.isConnected&&result.n===me.n)select(me);
+      }catch(e){
+        if(e.message==='locked'&&currentName()&&dialog.open&&confirm.isConnected)return $('player').click();
+        msg.textContent=({
+          week:'주간 기준이 달라졌어요. 기기 시간을 확인하고 다시 선택해 주세요.',
+          roster:'현재 길드원 명단에 없어요. 페이지를 새로고침해 주세요.',
+          storage:'브라우저에서 사이트 데이터 저장을 허용해 주세요.',
+        })[e.message]||'등록을 확인할 수 없어요. 다시 시도해 주세요.';
+        back.disabled=false;
+        confirm.disabled=e.message==='week';
+      }
+    };
+    buttons.append(back,confirm);
+    content.append(card,warning,note,msg,buttons);
+    back.focus({preventScroll:true});
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key===weeklyKey&&dialog.open&&content.querySelector('.hit-animals,.hit-confirm'))$('player').click();
+  });
 
   async function request(op, body){
     const controller=new AbortController();
@@ -16,26 +119,33 @@ window.createUppiRank = function({root,$,node,content,dialog,panel,tabs,meters,g
         body:JSON.stringify(body),signal:controller.signal,cache:'no-store',credentials:'omit'
       });
       const result=await response.json();
+      if(result.error==='locked')remember(result);
+      if(result.error==='unregistered'&&currentName()===body.n)localStorage.removeItem(weeklyKey);
       if(!response.ok||result.error)throw new Error(result.error||'unavailable');
       return result;
     }finally{clearTimeout(timer);}
   }
 
-  const begin=(me,goal)=>request('start',{n:me.n,goal}).catch(()=>null);
+  const begin=(me,goal)=>hitBrowser().then(async browser=>{
+    const {run}=await request('start',{n:me.n,goal,browser});
+    return {run,browser};
+  }).catch(e=>({error:e.message}));
   let saving;
   function finish(ticket,row,current){
     $('save').textContent='길드 랭킹에 기록하는 중…';
     saving=(async()=>{
       try{
         const round=await ticket;
-        if(!round?.run)throw new Error('round');
-        const saved=await request('finish',{run:round.run,n:row.n,ms:row.ms});
+        if(!round?.run)throw new Error(round?.error||'round');
+        const saved=await request('finish',{run:round.run,n:row.n,ms:row.ms,browser:round.browser});
         if(!Number.isFinite(saved.best)||!Number.isFinite(saved.week))throw new Error('unavailable');
         if(row!==current())return;
         $('best').textContent='이번 주 '+meters(saved.week)+' m  ·  역대 '+meters(saved.best)+' m';
         $('save').textContent=row.g+' 대항전 기여 거리  '+meters(saved.week)+' m';
-      }catch{
-        if(row===current())$('save').textContent='랭킹 저장을 확인할 수 없어요. 길드 랭킹을 확인해 주세요.';
+      }catch(e){
+        if(row===current())$('save').textContent=['locked','unregistered','week'].includes(e.message)
+          ?'랭킹에 반영되지 않았어요. 이번 주 캐릭터를 다시 확인해 주세요.'
+          :'랭킹 저장을 확인할 수 없어요. 길드 랭킹을 확인해 주세요.';
       }
     })();
   }
@@ -43,13 +153,19 @@ window.createUppiRank = function({root,$,node,content,dialog,panel,tabs,meters,g
   function hint(me){
     if(!pick.isConnected)$('hint').before(pick);
     pick.hidden=!!me.g;
-    $('go').querySelector('span').textContent=me.g?'시작!':'연습 시작!';
+    const locked=currentName();
+    const needs=me.g&&!canStart(me);
+    pick.textContent=onPages?'운영 홈페이지에서 랭킹 참여 ›':locked?locked+' 랭킹 도전 ›':'닉네임 고르고 랭킹 참여 ›';
+    $('go').querySelector('span').textContent=needs?'캐릭터 확인':me.g?'시작!':'연습 시작!';
+    if(needs)return '이번 주 랭킹에 참여할 캐릭터를 확인해 주세요.';
     return me.g?'랭킹 도전 · 1초 뒤 시간이 가려져요':'1초 뒤 시간이 가려져요. 감으로 멈춰요!';
   }
   function intro(){
     const info=node('p',null,'hit-note');
-    info.append(node('strong','마스코트로 연습 · 길드원으로 랭킹 도전'),node('br'),
-      '본인 닉네임을 골라 주세요. 본인 확인 없이 같은 닉네임의 기록은 하나로 묶여요.');
+    const locked=currentName();
+    info.append(node('strong',locked?'이번 주 등록 캐릭터 · '+locked:'마스코트로 연습 · 길드원으로 랭킹 도전'),node('br'),
+      locked?'월요일 0시(한국 시간)에 다시 선택할 수 있어요.':onPages?'랭킹 참여는 운영 홈페이지에서 가능해요.':
+      '한 브라우저에서 매주 한 캐릭터만 등록할 수 있어요. 본인 닉네임을 골라 주세요.');
     content.append(info);
   }
 
@@ -197,5 +313,5 @@ window.createUppiRank = function({root,$,node,content,dialog,panel,tabs,meters,g
     clearInterval(interval);
     interval=setInterval(update,15000);
   }
-  return {begin,finish,hint,intro,open};
+  return {begin,finish,hint,intro,open,choose,canStart,registeredPicker};
 };

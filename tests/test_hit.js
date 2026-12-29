@@ -3,6 +3,18 @@ const assert = require('node:assert/strict');
 const game = require('../hit-rules.js');
 const row = (n, ms, at=Date.now()) => ({n, g:'우화', at, ...game.judge(4000, ms)});
 
+test('주간 캐릭터는 한국 월요일 0시에 만료되고 연도 경계도 같은 주에 남는다',()=>{
+  const first=Date.parse('2026-12-28T00:00:00+09:00');
+  const reset=Date.parse('2027-01-04T00:00:00+09:00');
+  assert.equal(game.monday(first),first);
+  assert.equal(game.monday(reset-1),first);
+  const record={n:'새싹',monday:first};
+  assert.equal(game.registration(record,first),'새싹');
+  assert.equal(game.registration(record,reset-1),'새싹');
+  assert.equal(game.registration(record,reset),null);
+  assert.equal(game.registration(null,first),null);
+  assert.equal(game.registration({monday:first},first),null);
+});
 test('목표 시간은 3.00초부터 5.99초까지다', () => {
   assert.equal(game.target(()=>0), 3000);
   assert.equal(game.target(()=>.999999), 5990);

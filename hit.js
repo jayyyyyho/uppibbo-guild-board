@@ -82,6 +82,7 @@ function setupHit(board, key) {
     const now=performance.now();
     const stamp=e.timeStamp>0&&e.timeStamp<=now+4&&now-e.timeStamp<1000?e.timeStamp:now;
     if(phase==='idle'){
+      if(shared&&me.g&&!shared.canStart(me)){shared.choose(me,select);return;}
       start=stamp;
       sharedStart=shared&&me.g?shared.begin(me,goal):null;
       rival=HitRules.rival(members.length>=3?members:players,me,previous);
@@ -283,6 +284,7 @@ function setupHit(board, key) {
     }
     content.append(options);
     if(!members.length)return;
+    if(shared&&shared.registeredPicker(select))return;
     const search=node('input'), list=node('div',null,'hit-list');
     search.type='search';search.placeholder='길드원 닉네임 또는 직업 검색';
     search.setAttribute('aria-label',search.placeholder);
@@ -297,7 +299,7 @@ function setupHit(board, key) {
         const btn=node('button',null,'hit-row');
         btn.append(node('small',p.g),node('span',p.n),node('small',p.j||''));
         btn.setAttribute('aria-pressed',String(id(me)===id(p)));
-        btn.onclick=()=>select(p);list.append(btn);
+        btn.onclick=()=>shared?shared.choose(p,select):select(p);list.append(btn);
       }
       if(!list.childElementCount)list.append(node('p','일치하는 길드원이 없어요.'));
       list.scrollTop=0;

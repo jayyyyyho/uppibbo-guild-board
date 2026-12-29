@@ -25,6 +25,9 @@ const HitRules = (() => {
 
   // KST 월요일 0시를 경계로 주간 기록만 바꾼다.
   const week = time => Math.floor((time + 9*3600000 + 3*86400000) / 604800000);
+  const monday = time => week(time)*604800000 - 3*86400000 - 9*3600000;
+  const registration = (record,time) => record && record.monday === monday(time) &&
+    typeof record.n === 'string' && record.n ? record.n : null;
   function validate(row) {
     return row && typeof row.n === 'string' && typeof row.g === 'string' &&
       Number.isSafeInteger(row.at) && Number.isInteger(row.goal) && row.goal >= 3000 &&
@@ -87,6 +90,6 @@ const HitRules = (() => {
     };
     return {recent:[row, ...recent].slice(0,10), best:add(best), weekly:add(weekly)};
   }
-  return {limit, target, id, rival, judge, week, standings, guildCup, load, record};
+  return {limit, target, id, rival, judge, week, monday, registration, standings, guildCup, load, record};
 })();
 if (typeof module !== 'undefined') module.exports = HitRules;

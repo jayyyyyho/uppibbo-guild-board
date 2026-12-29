@@ -1,5 +1,6 @@
 // 로그인 없이 운영한다. 점수 등록은 서버가 발급한 일회용 도전 번호로만 허용한다.
-const origins = new Set(["https://guild-board-gamma.vercel.app", "https://jayyyyyho.github.io"]);
+const gameOrigin = "https://guild-board-gamma.vercel.app";
+const origins = new Set([gameOrigin, "https://jayyyyyho.github.io"]);
 const rosterAddress = "https://jayyyyyho.github.io/uppibbo-guild-board/data.json";
 let roster = new Map<string, string>();
 let refreshAt = 0;
@@ -55,28 +56,37 @@ Deno.serve(async (req) => {
   const send = (data: unknown, status = 200) => Response.json(data, {status, headers});
   if (req.method === "OPTIONS") return new Response(null, {status:204, headers});
   const op = new URL(req.url).pathname.split("/").pop();
-  if (req.method !== "POST" || !op || !["start","finish","ranking"].includes(op)) {
+  if (req.method !== "POST" || !op || !["register","start","finish","ranking"].includes(op)) {
     return send({error:"operation"}, 404);
   }
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json" ||
       Number(req.headers.get("content-length")) > 1024) return send({error:"format"}, 400);
   const data = await req.json().catch(() => null);
   if (!data || typeof data !== "object" || Array.isArray(data)) return send({error:"format"}, 400);
-  const {n, goal, ms, run} = data;
+  const {n, goal, ms, run, browser, monday} = data;
+  // Pages와 운영 주소는 저장 공간이 다르므로 랭킹 등록과 도전은 운영 주소로 통일한다.
+  if (op !== "ranking") {
+    if (origin !== gameOrigin) return send({error:"origin"}, 403);
+    if (typeof browser !== "string" || !/^[0-9a-f]{32}$/.test(browser)) return send({error:"browser"}, 400);
+  }
   if (!(op === "ranking" && n == null) && (typeof n !== "string" || !n || n.length > 40)) {
     return send({error:"roster"}, 400);
   }
   try {
     let input: Record<string, unknown> = {n};
-    if (op === "start") {
+    if (op === "register") {
+      if (!Number.isSafeInteger(monday)) return send({error:"week"}, 400);
+      if (!await guildFor(n)) return send({error:"roster"}, 400);
+      input = {n, browser, monday};
+    } else if (op === "start") {
       if (!Number.isInteger(goal) || goal < 3000 || goal > 5990 || goal % 10) return send({error:"goal"}, 400);
       const g = await guildFor(n);
       if (!g) return send({error:"roster"}, 400);
-      input = {n, g, goal, at};
+      input = {n, g, goal, at, browser};
     } else if (op === "finish") {
       if (typeof run !== "string" || !/^[0-9a-f]{32}$/.test(run)) return send({error:"round"}, 409);
       if (!Number.isInteger(ms) || ms < 0 || ms > 10000) return send({error:"elapsed"}, 400);
-      input = {n, run, ms, at};
+      input = {n, run, ms, at, browser};
     }
     const result = await call(op, input);
     return send(result, result.error === "busy" ? 429 : result.error ? 409 : 200);

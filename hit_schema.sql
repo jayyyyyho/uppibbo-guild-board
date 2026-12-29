@@ -28,11 +28,23 @@ create table hit_private.rounds (
     nickname text not null check (length(nickname) between 1 and 40),
     guild text not null check (guild in ('우화','삐약단','보라')),
     goal integer not null check (goal between 3000 and 5990 and goal % 10 = 0),
+    browser_hash bytea not null,
     started_at timestamptz not null
 );
 alter table hit_private.rounds enable row level security;
 create policy block_direct_rounds on hit_private.rounds as restrictive for all to anon, authenticated using(false) with check(false);
 revoke all on hit_private.rounds from public, anon, authenticated;
+
+-- 주간 등록은 게임 기록과 분리한다. 브라우저의 무작위 식별자는 요약값만 보관한다.
+create table hit_private.weekly_players (
+    week_start timestamptz not null,
+    browser_hash bytea not null,
+    nickname text not null check (length(nickname) between 1 and 40),
+    primary key (week_start, browser_hash)
+);
+alter table hit_private.weekly_players enable row level security;
+create policy block_direct_weekly_players on hit_private.weekly_players as restrictive for all to anon, authenticated using(false) with check(false);
+revoke all on hit_private.weekly_players from public, anon, authenticated;
 
 -- 운영 함수와 검증된 로컬 서버만 호출한다. PostgREST에는 invoker 함수 하나만 노출한다.
 create or replace function hit_private.dispatch(op text, payload jsonb)
@@ -46,7 +58,10 @@ declare
     distance numeric;
     gate text := nullif(current_setting('request.headers',true),'')::jsonb->>'x-hit-gate';
     player text := payload->>'n';
-    week_start timestamptz := date_trunc('week',now() at time zone 'Asia/Seoul') at time zone 'Asia/Seoul';
+    week_start_kr timestamptz := date_trunc('week',now() at time zone 'Asia/Seoul') at time zone 'Asia/Seoul';
+    browser_key bytea;
+    registered text;
+    monday_ms bigint := (extract(epoch from week_start_kr)*1000)::bigint;
     output jsonb;
 begin
     if not web and (gate is null or not exists (
@@ -54,6 +69,32 @@ begin
         where fingerprint = encode(sha256(convert_to(gate,'UTF8')),'hex')
     )) then
         raise insufficient_privilege using message = 'access denied';
+    end if;
+
+    if op in ('register', 'check', 'start', 'finish') then
+        if coalesce(payload->>'browser','') !~ '^[a-f0-9]{32}$' or player is null then
+            return '{"error":"browser"}'::jsonb;
+        end if;
+        browser_key := sha256(convert_to((payload->>'browser') || ':' || monday_ms::text, 'UTF8'));
+        if op = 'register' then
+            -- 경계 시각을 넘어 열린 확인창에서 다음 주 캐릭터가 자동 확정되지 않게 한다.
+            if payload->>'monday' is distinct from monday_ms::text then
+                return '{"error":"week"}'::jsonb;
+            end if;
+            delete from hit_private.weekly_players wp where wp.week_start < week_start_kr;
+            -- 다른 탭이 먼저 등록했다면 기존 닉네임을 덮어쓰지 않는다.
+            insert into hit_private.weekly_players(week_start,browser_hash,nickname)
+            values(week_start_kr,browser_key,player) on conflict do nothing;
+        end if;
+        select wp.nickname into registered from hit_private.weekly_players wp
+            where wp.week_start=week_start_kr and wp.browser_hash=browser_key;
+        if registered is null then return '{"error":"unregistered"}'::jsonb; end if;
+        if registered <> player then
+            return jsonb_build_object('error','locked','n',registered,'monday',monday_ms);
+        end if;
+        if op in ('register','check') then
+            return jsonb_build_object('n',registered,'monday',monday_ms);
+        end if;
     end if;
 
     if web and op in ('start', 'finish') then
@@ -68,11 +109,12 @@ begin
             if (select count(*) from hit_private.rounds where nickname=player) >= 6 then
                 return '{"error":"busy"}'::jsonb;
             end if;
-            insert into hit_private.rounds(nickname,guild,goal,started_at)
-            values(player,payload->>'g',(payload->>'goal')::int,stamp) returning * into ticket;
+            insert into hit_private.rounds(nickname,guild,goal,started_at,browser_hash)
+            values(player,payload->>'g',(payload->>'goal')::int,stamp,browser_key) returning * into ticket;
             return jsonb_build_object('run',ticket.round_id);
         end if;
-        delete from hit_private.rounds where round_id=payload->>'run' and nickname=player returning * into ticket;
+        delete from hit_private.rounds where round_id=payload->>'run' and nickname=player
+            and browser_hash=browser_key and started_at>=week_start_kr returning * into ticket;
         if not found or stamp < ticket.started_at or stamp-ticket.started_at >= interval '30 seconds' then
             return '{"error":"round"}'::jsonb;
         end if;
@@ -108,13 +150,13 @@ begin
         with ordered as (
             select round_id,
               row_number() over(partition by guild order by meters desc, played_at, round_id) overall,
-              row_number() over(partition by guild, (played_at>=week_start) order by meters desc, played_at, round_id) weekly,
+              row_number() over(partition by guild, (played_at>=week_start_kr) order by meters desc, played_at, round_id) weekly,
               row_number() over(order by played_at desc,round_id) recent, played_at
             from hit_private.plays where nickname=player
         )
         delete from hit_private.plays where round_id in
-            (select round_id from ordered where overall>3 and (played_at<week_start or weekly>3) and recent>10);
-        return (select jsonb_build_object('best',max(meters),'week',max(meters) filter(where played_at>=week_start))
+            (select round_id from ordered where overall>3 and (played_at<week_start_kr or weekly>3) and recent>10);
+        return (select jsonb_build_object('best',max(meters),'week',max(meters) filter(where played_at>=week_start_kr))
                 from hit_private.plays where nickname=player and guild=payload->>'g');
     elsif op = 'ranking' then
         with ordered as (
@@ -122,13 +164,13 @@ begin
               jsonb_build_object('n',nickname,'g',guild,'meters',meters,
                 'at',floor(extract(epoch from played_at)*1000)::bigint) summary,
               row_number() over(partition by nickname, guild order by meters desc,played_at,round_id) overall,
-              row_number() over(partition by nickname, guild, (played_at>=week_start) order by meters desc,played_at,round_id) weekly,
+              row_number() over(partition by nickname, guild, (played_at>=week_start_kr) order by meters desc,played_at,round_id) weekly,
               row_number() over(partition by nickname order by played_at desc,round_id) recent
             from hit_private.plays
         )
         select jsonb_build_object(
             'best', coalesce(jsonb_agg(summary) filter(where overall<=3),'[]'::jsonb),
-            'weekly', coalesce(jsonb_agg(summary) filter(where played_at>=week_start and weekly<=3),'[]'::jsonb),
+            'weekly', coalesce(jsonb_agg(summary) filter(where played_at>=week_start_kr and weekly<=3),'[]'::jsonb),
             'recent', coalesce(jsonb_agg(summary order by played_at desc) filter(where nickname=player and recent<=10),'[]'::jsonb)
         ) into output from ordered;
         return output;

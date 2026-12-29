@@ -14,27 +14,47 @@ class GameTest(unittest.TestCase):
         self.scores.call.return_value = {"best": 9850, "week": 9850}
         self.game = Game(self.scores, [{"n":"토끼", "g":"우화"}, {"n":"고양이", "g":"보라"}])
 
+    browser = "3"*32
+
+    def test_register(self):
+        self.game.dispatch("register",{"n":"토끼","browser":self.browser,"monday":100000})
+        self.scores.call.assert_called_once_with("register",n="토끼",browser=self.browser,monday=100000)
+        for bad in [None, "가나다", "1"*33]:
+            with self.assertRaises(Failure):
+                self.game.dispatch("start",{"n":"토끼","browser":bad,"goal":4120})
+
+    def test_refuse_another_character(self):
+        self.scores.call.side_effect = Failure("locked",409)
+        with self.assertRaises(Failure):
+            self.game.dispatch("start",{"n":"고양이","browser":self.browser,"goal":4120})
+        self.assertFalse(self.game.runs)
+
     def start(self, at=10):
         with patch("hit_server.time.monotonic", return_value=at):
-            return self.game.dispatch("start", {"n":"토끼","goal":4120})["run"]
+            run = self.game.dispatch("start", {"n":"토끼","goal":4120,"browser":self.browser})["run"]
+            self.scores.call.assert_called_with("check",n="토끼",browser=self.browser)
+            self.scores.call.reset_mock()
+            return run
 
     def test_no_login_and_server_scoring(self):
         ticket = self.start()
         self.scores.call.assert_not_called()
         with patch("hit_server.time.monotonic", return_value=14.121):
-            self.game.dispatch("finish", {"run":ticket,"n":"토끼","ms":4121, "g":"보라",
+            self.game.dispatch("finish", {"browser":self.browser,"run":ticket,"n":"토끼","ms":4121, "g":"보라",
                                           "goal":4121,"meters":10000,"p":300})
         self.scores.call.assert_called_once_with("finish", n="토끼", g="우화", ms=4121, goal=4120,
-                                                 meters=9850, run=ticket)
+                                                 meters=9850, run=ticket, browser=self.browser)
 
     def test_reject_duplicate_or_changed_nickname(self):
         run = self.start()
         with patch("hit_server.time.monotonic", return_value=14.120):
             with self.assertRaises(Failure):
-                self.game.dispatch("finish", {"run":run, "n":"고양이", "ms":4120})
-            self.game.dispatch("finish", {"run":run, "n":"토끼", "ms":4120})
+                self.game.dispatch("finish", {"browser":self.browser,"run":run, "n":"고양이", "ms":4120})
             with self.assertRaises(Failure):
-                self.game.dispatch("finish", {"run":run, "n":"토끼", "ms":4120})
+                self.game.dispatch("finish", {"browser":"4"*32,"run":run, "n":"토끼", "ms":4120})
+            self.game.dispatch("finish", {"browser":self.browser,"run":run, "n":"토끼", "ms":4120})
+            with self.assertRaises(Failure):
+                self.game.dispatch("finish", {"browser":self.browser,"run":run, "n":"토끼", "ms":4120})
         self.assertEqual(self.scores.call.call_count, 1)
 
     def test_invalid_start(self):
@@ -49,7 +69,7 @@ class GameTest(unittest.TestCase):
             run = self.start()
             with patch("hit_server.time.monotonic", return_value=now):
                 with self.assertRaises(Failure):
-                    self.game.dispatch("finish", {"run":run, "n":"토끼", "ms":ms})
+                    self.game.dispatch("finish", {"browser":self.browser,"run":run, "n":"토끼", "ms":ms})
         self.scores.call.assert_not_called()
 
     def test_distances(self):
