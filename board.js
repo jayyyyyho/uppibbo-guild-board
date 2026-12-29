@@ -1,4 +1,4 @@
-// 같은 브라우저의 다른 GitHub Pages 사이트와 미리보기 설정을 분리한다.
+// 기존 테마와 계산기 설정은 다른 GitHub Pages 사이트와 분리해 유지한다.
 const storageKey = key => Uppi.preview ? 'uppibbo-demo-' + key : key;
 function run(D, role){
 var st={g:'all',s:'r',q:'',j:''};
@@ -13,7 +13,7 @@ if(period) {
   dates.textContent=period[2].slice(1,-1);
   $('sub').append(period[1]+' ',dates);
 } else $('sub').textContent=D.when||'';
-$('foot').textContent=D.updated ? D.updated+' 기준 · '+(Uppi.preview?'공개 자료 미리보기':'이 컴퓨터에 저장된 기록') : '우삐뽀 · 우화 · 삐약단 · 보라';
+$('foot').textContent=D.updated ? D.updated+' 기준'+(Uppi.preview?'':' · 이 컴퓨터에 저장된 기록') : '우삐뽀 · 우화 · 삐약단 · 보라';
 $('asOf').textContent=D.updated ? D.updated+' 수집' : '';
 $('gsel').innerHTML=['all'].concat(D.guilds).map(function(g){return '<button data-g="'+esc(g)+'">'+(g==='all'?'전체 길드':esc(g))+'</button>'}).join('');
 // 길드가 같은 순위를 기록해도 각 수치는 그래프 위에서 별도로 확인할 수 있다.
@@ -322,7 +322,7 @@ function setView() {
   }
   $('boardFilters').hidden = view === 'calc';
   $('ttl').textContent = pages.get(view)?.querySelector('strong').textContent || '';
-  document.title = (Uppi.preview ? '우삐뽀 미리보기 · ' : '우삐뽀 · ') + ($('ttl').textContent || D.guilds.join(' · '));
+  document.title = '우삐뽀 · ' + ($('ttl').textContent || D.guilds.join(' · '));
   if (role) render();
   if (view !== 'portal') $('ttl').focus({preventScroll:true});
   window.scrollTo(0,0);
