@@ -79,6 +79,49 @@ class PreviewTest(unittest.TestCase):
         with self.assertRaises(Problem):
             preview.check_scores(path)
 
+    def test_optional_jobs_and_partial_matches(self):
+        source = json.loads((preview.ROOT / "data.json").read_text(encoding="utf-8"))
+        path = self.base / "data.json"
+        member, row = source["mem"][0], source["rows"][0]
+        for blank, group in (("", ""), (None, None), ("  ", "기타"), ("", "전사")):
+            with self.subTest(blank=blank, group=group):
+                member.update(j=blank, gr=group)
+                row["j"] = blank
+                source["match"] = {"우화": {"n": 1, "l": source["when"]}}
+                raw = json.dumps(source, ensure_ascii=False).encode()
+                path.write_bytes(raw)
+                preview.check_scores(path)
+                self.assertEqual(path.read_bytes(), raw)
+        del member["j"], member["gr"], row["j"]
+        source["match"] = {}
+        path.write_text(json.dumps(source), encoding="utf-8")
+        preview.check_scores(path)
+        del source["match"]
+        path.write_text(json.dumps(source), encoding="utf-8")
+        preview.check_scores(path)
+
+    def test_invalid_jobs_and_matches_still_stop_publication(self):
+        source = json.loads((preview.ROOT / "data.json").read_text(encoding="utf-8"))
+        path = self.base / "data.json"
+        member, row = source["mem"][0], source["rows"][0]
+        source["match"] = {"우화": {"n": 1, "l": source["when"]}}
+        member.update(j="", gr="")
+        row["j"] = ""
+        for target, key, invalid in (
+            (member, "j", 0), (member, "j", "등록되지 않은 직업"), (member, "gr", "잘못된 직업군"),
+            (row, "j", False), (row, "h", "잘못된 기록"), (source["gsum"][0], "p", -1),
+            (source, "match", []), (source, "match", {"다른길드": {"n": 2, "l": "주차"}}),
+            (source, "match", {"우화": {"n": -1, "l": "주차"}}),
+            (source, "match", {"우화": {"n": 1, "l": "주차", "memo": "비공개"}}),
+        ):
+            with self.subTest(key=key, invalid=invalid):
+                previous = target[key]
+                target[key] = invalid
+                path.write_text(json.dumps(source), encoding="utf-8")
+                with self.assertRaises((Problem, ValueError)):
+                    preview.check_scores(path)
+                target[key] = previous
+
     def test_no_private_or_stale_data(self):
         original = (preview.ROOT / "data.json").read_text(encoding="utf-8")
         path = self.base / "data.json"

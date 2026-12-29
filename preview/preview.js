@@ -48,7 +48,13 @@ const Uppi = (() => {
   async function readBoard() {
     const response=await fetch('./data.json'+revision,{credentials:'omit'});
     if(!response.ok) throw Error('점수표를 찾을 수 없어요.');
-    return response.json();
+    const board=await response.json();
+    // 공백만 담긴 값도 기존 직업 미입력 표시를 사용한다.
+    for (const person of [...board.mem, ...board.rows]) {
+      if (!person.j?.trim()) person.j = '';
+      if (!person.gr?.trim() && 'gr' in person) person.gr = '';
+    }
+    return board;
   }
 
   async function start(render) {

@@ -1,5 +1,4 @@
 """GitHub Pages에 올릴 읽기 전용 홈페이지를 별도 폴더에 만든다."""
-import json
 import os
 from pathlib import Path
 import re
@@ -23,16 +22,20 @@ POLICY = """<meta name="robots" content="noindex,nofollow">
 def check_scores(path):
     """로컬 수집기 검사를 재사용하고, 공개 양식에 없는 추가 항목은 거부한다."""
     board = score_sync.load(path, initial=True)
-    source = json.loads(path.read_text(encoding="utf-8-sig"))
+    source = score_sync.read_source(path)
 
     def keys(item, names):
         if set(item) != set(names):
             raise ValueError("공개 점수표에 허용되지 않은 항목이 있어요. data.json을 확인해 주세요.")
 
     if "match" in source:
-        # 새 수집기에는 길드별 주차 정보도 포함된다.
-        keys(source["match"], board["guilds"])
-        for item in source["match"].values():
+        # 매칭 번호가 확인된 길드만 들어올 수 있다. 등록되지 않은 길드는 거부한다.
+        matches = source["match"]
+        if not isinstance(matches, dict) or not matches.keys() <= set(board["guilds"]):
+            raise ValueError("매칭 정보의 길드 이름을 확인해 주세요.")
+        for item in matches.values():
+            if not isinstance(item, dict):
+                raise ValueError("길드별 매칭 정보 형식을 확인해 주세요.")
             keys(item, ("n", "l"))
             if not score_sync.amount(item["n"]) or not isinstance(item["l"], str):
                 raise ValueError("길드별 주차 정보를 확인해 주세요.")

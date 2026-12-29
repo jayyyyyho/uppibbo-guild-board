@@ -80,18 +80,34 @@ def validate(source):
     dump(source).encode("utf-8")
 
 
+def read_source(path):
+    """파일은 변경하지 않고 수집기가 생략한 직업만 빈 문자열로 통일한다."""
+    if path.stat().st_size>5000000:
+        raise Problem("5MB 이하의 수집 파일을 선택해 주세요.")
+    source = json.loads(path.read_text(encoding="utf-8-sig"))
+
+    def blank(value):
+        return value is None or (isinstance(value, str) and not value.strip())
+
+    for key in ("rows", "mem"):
+        for person in source.get(key, []):
+            if blank(person.get("j")):
+                person["j"] = ""
+                if key == "mem" and blank(person.get("gr")):
+                    person["gr"] = ""
+    return source
+
+
 def load(path, initial=False):
     try:
-        if path.stat().st_size>5000000:
-            raise Problem("5MB 이하의 수집 파일을 선택해 주세요.")
-        source = json.loads(path.read_text(encoding="utf-8-sig"))
+        source = read_source(path)
         validate(source)
         board={k:source[k] for k in KEYS}
         if initial:
             for g in GUILDS:
                 require(all(re.fullmatch(r"#[a-fA-F0-9]{6}",source["colors"][g][key])
                             for key in ("tint","text","bar")))
-            members=[normalize_member(source,m,allow_unknown_level=True) for m in source["mem"]]
+            members=[normalize_member(source,m,from_snapshot=True) for m in source["mem"]]
             require(len({m["n"].casefold() for m in members})==len(members))
             board.update(v=1, guilds=GUILDS, colors=source["colors"], mem=members,
                          title=source["title"], gn=list(GROUPS))
