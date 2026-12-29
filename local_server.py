@@ -28,7 +28,8 @@ STATIC = {
     "/admin/login":"login.html", "/admin":"admin.html",
     **{"/"+f:f for f in ("themes.css","dashboard.css","growth.js","stats.js","board.js","account.css","account.js","login.js",
        "admin.css","admin.js","bg.jpg","bg2.jpg","bg4.jpg","assets/menu.svg",
-       "assets/uppibbo.svg","assets/meadow.webp","assets/starlight.webp")}
+       "assets/uppibbo.svg","assets/meadow.webp","assets/starlight.webp","assets/hit-title.svg",
+       "hit.js","hit-art.js","hit-rules.js","hit-garden.js","hit.css")}
 }
 
 

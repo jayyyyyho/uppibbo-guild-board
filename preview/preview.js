@@ -12,7 +12,7 @@ const Uppi = (() => {
     const rail = document.querySelector('.rail');
     const pages=[
       ['home','grid','길드 현황'], ['rank','cup','점수 랭킹'],
-      ['growth','pulse','성장 분석'], ['calc','math','계산기']
+      ['growth','pulse','성장 분석'], ['calc','math','계산기'], ['hit','pad','한 대만!']
     ];
     rail.innerHTML = '<a href="./#portal" class="rail-logo" aria-label="우삐뽀 첫 화면"><img alt="우삐뽀" src="assets/uppibbo.svg"></a>'+
       '<nav aria-label="길드 메뉴">'+pages.map(([key,glyph,text])=>
@@ -34,7 +34,7 @@ const Uppi = (() => {
     };
     function update() {
       const page=document.body.dataset.page;
-      rail.hidden=page==='portal';
+      rail.hidden=page==='portal'||page==='hit';
       for(const a of rail.querySelectorAll('[data-section]')) {
         if (a.dataset.section===page) a.setAttribute('aria-current','page');
         else a.removeAttribute('aria-current');

@@ -99,6 +99,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 <link rel="stylesheet" href="themes.css">
 <link rel="stylesheet" href="account.css">
 <link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="hit.css">
 </head>
 <body data-page="portal" class="desk">
 <div class="scene" aria-hidden="true"><span></span></div>
@@ -115,6 +116,7 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
       <a href="#rank"><svg aria-hidden="true"><use href="assets/menu.svg#rank"/></svg><strong>점수 랭킹</strong><span>토벌전과 대항전 개인 순위</span></a>
       <a href="#growth"><svg aria-hidden="true"><use href="assets/menu.svg#growth"/></svg><strong>성장 분석</strong><span>주간 성장률과 길드원 비교</span></a>
       <a href="#calc"><svg aria-hidden="true"><use href="assets/menu.svg#calc"/></svg><strong>계산기</strong><span>주문서 비교와 공격력 환산</span></a>
+      <a href="#hit"><svg aria-hidden="true"><use href="assets/menu.svg#punch"/></svg><strong>한 대만!</strong><span>감으로 시간을 맞히는 미니게임</span></a>
     </nav>
     <div class="tools">
       <button id="scenery" type="button" aria-pressed="false" aria-label="배경만 보기" title="배경만 보기">
@@ -128,6 +130,48 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
     </div>
   </header>
   <aside class="rail" hidden></aside>
+  <section id="vHit" hidden aria-label="한 대만!" tabindex="-1">
+    <canvas id="hit-stage" aria-hidden="true"></canvas>
+    <div class="hit-toolbar">
+      <a href="#portal" aria-label="우삐뽀 첫 화면으로"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 10 8-7 8 7v10h-5v-6H9v6H4Z"/></svg><img src="assets/uppibbo.svg" alt=""></a>
+      <button id="hit-history"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/menu.svg#cup"/></svg><span>내 기록</span></button>
+      <button id="hit-sound" aria-label="효과음 끄기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="hit-waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+      <button id="hit-help" aria-label="게임 방법"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8 4c-2 1-3 1-3 3m0 4v.2"/></svg></button>
+    </div>
+    <h1><img src="assets/hit-title.svg" alt="한 대만!" loading="lazy"></h1>
+    <div class="hit-play">
+      <div class="hit-board">
+        <div><b>목표 시간</b><strong id="hit-goal"></strong><small>초</small></div>
+        <div><b>내 시간</b><strong id="hit-clock">0.00</strong><small>초</small></div>
+      </div>
+      <button id="hit-player" aria-haspopup="dialog"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg></button>
+      <span id="hit-rival"></span>
+      <div id="hit-controls">
+        <button id="hit-go" class="hit-hot" type="button"><svg aria-hidden="true"><use href="assets/menu.svg#punch"/></svg><span>시작!</span></button>
+        <p id="hit-hint" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="hit-flight" hidden><strong></strong> m</div>
+    <div id="hit-result" hidden>
+      <div id="hit-summary" aria-live="polite">
+        <div id="hit-praise"></div>
+        <strong id="hit-score"></strong> <b>m</b>
+        <p id="hit-delta"></p>
+        <p id="hit-detail"></p>
+        <div id="hit-best"></div>
+      </div>
+      <button id="hit-again" class="hit-hot">한 판 더!</button>
+      <div class="hit-actions">
+        <button id="hit-copy">결과 복사</button>
+        <button id="hit-card">이미지 저장</button>
+      </div>
+      <p id="hit-save" role="status"></p>
+    </div>
+    <dialog aria-labelledby="hit-heading" id="hit-panel">
+      <div class="hit-row"><h2 id="hit-heading"></h2><button aria-label="닫기" id="hit-close">×</button></div>
+      <div id="hit-content"></div>
+    </dialog>
+  </section>
   <main class="wrap" hidden>
     <header class="page-head">
       <h1 id="ttl" tabindex="-1"></h1>
@@ -336,6 +380,10 @@ tr.out td{color:var(--mute)}tr.sep td{background:var(--soft);font-weight:700;col
 </div>
 <script src="growth.js"></script>
 <script src="stats.js"></script>
+<script src="hit-rules.js"></script>
+<script src="hit-art.js"></script>
+<script src="hit-garden.js"></script>
+<script src="hit.js"></script>
 <script src="board.js"></script>
 </body>
 </html>

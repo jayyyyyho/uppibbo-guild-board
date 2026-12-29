@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="punch" viewBox="0 0 56 56">
+    <g stroke-linejoin="round" stroke-linecap="round" stroke="#693848" stroke-width="3" transform="rotate(18 28 28)">
+      <path d="M17 42C16 28 8 16 20 8Q34 -1 43 11C51 22 42 30 39 42Z" fill="#ff555e"/>
+      <path d="M18 37Q5 30 10 20C15 12 26 20 20 29L25 31" fill="#ff7677"/>
+      <path d="M14 39Q14 36 17 36H39Q42 36 42 39V47Q42 51 39 51H17Q14 51 14 47Z" fill="#fff7d1"/>
+      <path d="M24 11Q30 7 36 11" fill="none" stroke="#ffd8be"/><path d="M28 41V46M25 43.5H31" stroke="#ed9350"/>
+    </g>
+    <path d="M12 3l3 7-6 2 7 3M50 32l-4 3 5 4-6 1" fill="none" stroke="#f8b536" stroke-width="3"/>
+  </symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M8 6H16C20 6 21 10 22 17Q22 22 16 16H8Q2 22 2 17C3 10 4 6 8 6ZM6 11h4M8 9v4M15 12h.2M18 10h.2"/></symbol>
   <symbol id="home" viewBox="0 0 56 56">
     <g stroke-linecap="round" stroke-linejoin="round">
       <path d="M28 51C11 43 7 39 7 13L28 5L49 13Q50 40 28 51Z" stroke="#55845c" stroke-width="3" fill="#fdeb99"/>

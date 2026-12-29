@@ -79,7 +79,7 @@ const Uppi = (() => {
     const rail = document.querySelector('.rail');
     const pages=[
       ['home','grid','길드 현황'], ['rank','cup','점수 랭킹'],
-      ['growth','pulse','성장 분석'], ['calc','math','계산기']
+      ['growth','pulse','성장 분석'], ['calc','math','계산기'], ['hit','pad','한 대만!']
     ];
     const account = role==='admin' ? '/admin' : '/login';
     const label = role==='admin' ? '관리자 센터' : roles[role] || '로그인';
@@ -106,7 +106,7 @@ const Uppi = (() => {
     };
     function update() {
       const page=document.body.dataset.page;
-      rail.hidden=page==='portal';
+      rail.hidden=page==='portal'||page==='hit';
       for(const a of rail.querySelectorAll('[data-section]')) {
         if (a.dataset.section===page) a.setAttribute('aria-current','page');
         else a.removeAttribute('aria-current');
@@ -133,7 +133,7 @@ const Uppi = (() => {
     }
   }
   function gate(view, role) {
-    if (['portal','calc'].includes(view)) return false;
+    if (['portal','calc','hit'].includes(view)) return false;
     if (!role || (view === 'growth' && role === 'member')) {
       location.replace('/login?next='+view);
       return true;

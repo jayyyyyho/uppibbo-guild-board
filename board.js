@@ -290,6 +290,7 @@ function showJobs(members) {
   drawList();
 }
 const updateShell=Uppi.shell(role);
+let hitGame;
 const pages = new Map([...document.querySelectorAll('.destinations a')].map(a => [a.hash.slice(1), a]));
 const growth = Uppi.preview || role === 'officer' || role === 'admin' ? setupGrowth(D, openM) : null;
 let view;
@@ -313,7 +314,7 @@ function setView() {
   if ($('statDetails').open) $('statDetails').close();
   document.body.dataset.page = view;
   updateShell();
-  document.querySelector('main').hidden = view === 'portal';
+  document.querySelector('main').hidden = view === 'portal' || view === 'hit';
   for (const [key,link] of pages) {
     const active = key === view;
     if (active) link.setAttribute('aria-current', 'page');
@@ -324,7 +325,13 @@ function setView() {
   $('ttl').textContent = pages.get(view)?.querySelector('strong').textContent || '';
   document.title = '우삐뽀 · ' + ($('ttl').textContent || D.guilds.join(' · '));
   if (role) render();
-  if (view !== 'portal') $('ttl').focus({preventScroll:true});
+  if (view === 'hit') {
+    hitGame ??= setupHit(D, storageKey('hit-v1'));
+    hitGame.enter();
+  } else {
+    hitGame?.leave();
+    if (view !== 'portal') $('ttl').focus({preventScroll:true});
+  }
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', setView);

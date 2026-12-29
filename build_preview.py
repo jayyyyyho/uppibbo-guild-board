@@ -1,4 +1,4 @@
-"""GitHub Pages에 올릴 읽기 전용 홈페이지를 별도 폴더에 만든다."""
+"""길드 점수표는 읽기 전용으로 두고 한 대만 랭킹만 전용 서버에 연결한다."""
 import os
 from pathlib import Path
 import re
@@ -11,8 +11,12 @@ ROOT = Path(__file__).resolve().parent
 SHARED = (
     "index.html", "board.js", "growth.js", "stats.js", "themes.css",
     "dashboard.css", "data.json", "assets/menu.svg", "assets/uppibbo.svg",
-    "assets/meadow.webp", "assets/starlight.webp",
+    "assets/meadow.webp", "assets/starlight.webp", "assets/hit-title.svg",
+    "hit.js", "hit-art.js", "hit-rules.js", "hit-garden.js", "hit.css",
+    "hit-rank.js", "hit-rank.css",
 )
+GAME_ORIGIN = "https://zdnuizhaajzambwtrrxr.supabase.co"
+GAME_ENDPOINT = GAME_ORIGIN + "/functions/v1/uppibbo-hit"
 PREVIEW = ("preview.js",)
 POLICY = """<meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -70,7 +74,15 @@ def page(html, version):
     charset = '<meta charset="utf-8">'
     if html.count(charset) != 1 or html.count("</head>") != 1:
         raise ValueError("공개 화면의 문자 인코딩과 head 태그를 확인해 주세요.")
-    html = html.replace(charset, charset + "\n" + POLICY)
+    policy = POLICY
+    if version != "local":
+        script = '<script src="hit.js"></script>'
+        if html.count(script) != 1:
+            raise ValueError("한 대만 게임 스크립트를 확인해 주세요.")
+        policy = policy.replace("connect-src 'self'", "connect-src 'self' " + GAME_ENDPOINT + "/")
+        html = html.replace(script, f'<script src="hit-rank.js" data-endpoint="{GAME_ENDPOINT}"></script>\n' + script)
+        html = html.replace("</head>", '<link rel="stylesheet" href="hit-rank.css">\n</head>')
+    html = html.replace(charset, charset + "\n" + policy)
     html = html.replace('src="account.js"', 'src="preview.js"')
     html = html.replace('<link rel="stylesheet" href="account.css">\n', '')
     if html.count('src="preview.js"') != 1:

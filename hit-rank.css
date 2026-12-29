@@ -1,0 +1,72 @@
+/* 랭킹 전용 실행기에서만 추가되는 조작부 */
+#vHit.rank-enabled[data-phase=idle] .hit-pick:not([hidden]) + #hit-hint,
+#vHit:not([data-phase=idle]) .hit-pick {display:none}
+#vHit .hit-pick {
+  display:block;margin:clamp(14px,2.45cqh,24px) auto 0;
+  padding:7px 19px;border-radius:32px;background:#163f36ed;
+  color:white;box-shadow:0 2px 0 #17392b80;
+  font-size:clamp(14px,min(2.2cqh,4.1cqw),21px)
+}
+#vHit .hit-pick:hover {text-decoration:underline}
+#hit-panel .hit-note {border-radius:14px;background:#f5ebd7;padding:11px 13px;font-size:14px;line-height:1.5;margin-top:12px}
+#hit-panel .hit-ranks {max-height:36dvh;min-height:66px}
+#hit-panel .hit-ranks p {font-size:15px;text-align:center;padding:8px 0}
+#hit-panel .hit-rank-line {font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:-.035em}
+#hit-panel .hit-rank-line small {font-size:12px;white-space:nowrap}
+#hit-panel .hit-rank-line strong {white-space:nowrap}
+#hit-panel .hit-rank-line.hit-own {background:#e7f7e5;border-radius:12px}
+#hit-panel .hit-rank-line small:first-child {min-width:32px;text-align:center;padding-block:3px;border-radius:9px}
+#hit-panel [data-medal="1"] {background:#ffe082}
+#hit-panel [data-medal="2"] {background:#e2e7ed}
+#hit-panel [data-medal="3"] {background:#f2c29c}
+#hit-panel [data-team] {padding:3px 6px;border-radius:8px}
+#hit-panel [data-team="0"] {background:#c3eeae;color:#215536}
+#hit-panel [data-team="1"] {background:#ffe992;color:#78500c}
+#hit-panel [data-team="2"] {background:#ecdcff;color:#6323a1}
+#hit-panel .hit-rank-footer button {background:#f2e6d5;border-radius:12px;font-size:14px;padding:9px 12px;margin-top:12px}
+#hit-panel .hit-rank-footer button:last-child {background:#476a5b;color:#fff}
+#hit-panel .rank-periods button {font-size:clamp(13px,3.65vw,15px);white-space:nowrap}
+#hit-panel .cup-meta {font-size:15px;margin-top:14px;justify-content:center}
+.cup-guide {font-size:13px;color:#715551;margin:3px 0 11px;line-height:1.45;text-align:center}
+.cup-leaders:not(:empty) {
+  padding:8px 7px;margin-bottom:9px;line-height:1.38;text-align:center;
+  color:#563612;background:#ffe7a2;border-radius:11px;font-weight:900;font-size:clamp(14px,3.8vw,17px)
+}
+.cup-teams {display:grid;gap:8px}
+.cup-team {--accent:#46ad79;--deep:#156347;--tint:#e4f7da;--rim:#c2e5ba;
+  background:var(--tint);border:1.5px solid var(--rim);border-radius:18px;
+  color:var(--deep);font-variant-numeric:tabular-nums}
+.cup-team[data-mascot="1"] {--accent:#f3ae23;--deep:#895111;--tint:#fff2c1;--rim:#f7d787}
+.cup-team[data-mascot="2"] {--accent:#a578e4;--deep:#6d4498;--tint:#f2e6ff;--rim:#ddc4f5}
+.cup-team summary {display:flex;align-items:center;list-style:none;gap:7px;padding:10px 13px;cursor:pointer}
+.cup-team summary::-webkit-details-marker {display:none}
+.cup-team summary:focus-visible {outline:3px solid #3266ca;border-radius:16px}
+.cup-team canvas {width:clamp(43px,11vw,59px);flex:none}
+.cup-place {font-weight:950;font-size:15px;text-align:center;flex:none;width:26px}
+.cup-data {flex:1}
+.cup-data .hit-row {gap:3px}
+.cup-data .hit-row:first-child {font-size:clamp(15px,4.2vw,18px);font-weight:900;line-height:1.15}
+#hit-panel .cup-data strong {font-size:clamp(16px,4.5vw,19px);font-weight:950;color:var(--deep)}
+.cup-data .hit-row:last-child {font-size:12px;line-height:1.3;flex-wrap:wrap}
+.cup-meter {height:7px;background:#fff;border-radius:20px;margin:6px 0;overflow:hidden}
+.cup-meter div {height:100%;border-radius:inherit;background:var(--accent)}
+.cup-team summary i {width:8px;height:8px;rotate:45deg;border:solid currentColor;border-width:0 2px 2px 0;margin:0 3px 3px 6px;flex:none}
+.cup-team[open] summary i {rotate:225deg;margin-block:3px 0}
+.cup-contributions {margin:0 9px 9px;background:#fff9;border-radius:12px;padding:6px 12px;font-size:14px}
+.cup-contributions .hit-row {padding:4px 0}
+.cup-contributions .hit-row span {flex:1}
+.cup-contributions .hit-row strong {white-space:nowrap}
+@media(max-width:370px) {
+  .cup-team summary {padding:8px;gap:4px}
+  .cup-team canvas {width:36px}
+  .cup-team summary i {margin-left:1px}
+  .cup-place {font-size:13px;width:20px}
+  .cup-data .hit-row:last-child {font-size:11px}
+}
+@media(max-width:355px){
+  #vHit #hit-history {font-size:13px;padding-inline:9px}
+  #hit-panel .hit-rank-line {font-size:14px}
+}
+@media(max-height:465px) and (min-aspect-ratio:11/10){
+  #vHit .hit-pick {position:absolute;top:0;right:2%;max-width:29%;padding:6px;margin-top:4px;font-size:12px}
+}

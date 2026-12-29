@@ -24,11 +24,18 @@ class PreviewTest(unittest.TestCase):
         self.assertEqual({name for name in files if name.endswith(".html")}, {"index.html"})
         html = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn('src="preview.js?v=123456789abc"', html)
+        self.assertIn('href="hit-rank.css?v=123456789abc"', html)
+        self.assertLess(html.index('src="hit-rank.js?v=123456789abc"'), html.index('src="hit.js?v=123456789abc"'))
+        self.assertIn(f'data-endpoint="{preview.GAME_ENDPOINT}"', html)
+        self.assertIn("connect-src 'self' " + preview.GAME_ENDPOINT + "/;", html)
+        rank = (self.out / "hit-rank.js").read_text(encoding="utf-8")
+        for removed in ("순위 점수", "예시로 비교", "x-hit-gate", "service_role"):
+            self.assertNotIn(removed, rank)
         self.assertIn("form-action 'none'", html)
         for link in re.findall(r'(?:href|src)="([^"?#]+)', html):
             if link != "./":
                 self.assertIn(link, files)
-        for section in ("home", "rank", "growth", "calc"):
+        for section in ("home", "rank", "growth", "calc", "hit"):
             self.assertIn(f'href="#{section}"', html)
         for filename in files:
             self.assertNotRegex(filename, r"(^|/)(account|admin|login|local_server)\.")
@@ -38,6 +45,12 @@ class PreviewTest(unittest.TestCase):
                                   "관리자 센터", "계정 메뉴", "로그인", "admin.html", "login.html"):
                     self.assertNotIn(forbidden, text, filename)
         self.assertEqual((self.out / "data.json").read_bytes(), (preview.ROOT / "data.json").read_bytes())
+
+    def test_offline_build_has_no_game_connection(self):
+        preview.build(self.out)
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn(preview.GAME_ORIGIN, html)
+        self.assertNotIn('src="hit-rank.js', html)
 
     def test_new_content_and_scores(self):
         # 일반 화면과 공개 점수표는 최신본을 쓰고, 로컬 관리자용 파일은 복사하지 않는다.

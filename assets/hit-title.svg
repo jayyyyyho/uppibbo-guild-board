@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 158">
+  <defs>
+    <linearGradient id="green" x2="0" y2="1"><stop stop-color="#ecff89"/><stop offset=".48" stop-color="#b6f66b"/><stop offset="1" stop-color="#50d99b"/></linearGradient>
+    <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#ffffae"/><stop offset=".46" stop-color="#ffe451"/><stop offset="1" stop-color="#ff9d31"/></linearGradient>
+    <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#ffdfff"/><stop offset=".52" stop-color="#e6a3ff"/><stop offset="1" stop-color="#bd77fe"/></linearGradient>
+    <g id="one" transform="rotate(-8 103 83)">
+      <path d="M59 53H119 M84 31L94 34 M109 80a20 16 0 1 1-40 0a20 16 0 1 1 40 0 M140 39V99 M141 65H156 M84 116V128H146"/>
+    </g>
+    <g id="hit" transform="rotate(-2 224 74)">
+      <path d="M208 39H180V96H209 M234 28V108 M234 66H260 M262 24V118"/>
+    </g>
+    <g id="man" transform="rotate(5 323 78)">
+      <path d="M289 40H331V85H289Z M355 33V94 M356 59H372 M304 109V124H362"/>
+    </g>
+    <path id="mark" d="M406 42L397 87 M392 114l-.5 3"/>
+    <g id="all" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#one"/><use href="#hit"/><use href="#man"/><use href="#mark"/></g>
+    <path id="star" d="M0 -16Q3 -3 14 0Q3 4 0 15Q-3 4 -14 0Q-3 -3 0 -16" fill="#ffe652" stroke="#594064" stroke-width="3.5"/>
+  </defs>
+  <use href="#all" stroke="#473556" stroke-width="42" y="5"/>
+  <use href="#all" stroke="#fffef5" stroke-width="41"/>
+  <use href="#all" stroke="#473556" stroke-width="30"/>
+  <g stroke-width="19.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <use href="#one" stroke="url(#green)"/><use href="#hit" stroke="url(#yellow)"/>
+    <use href="#man" stroke="url(#purple)"/><use href="#mark" stroke="#ff6968"/>
+  </g>
+  <path d="M54 53l12 -2 M175 36h13 M283 36h10 M404 37l-2 8" stroke="white" stroke-linecap="round" stroke-width="4" opacity=".88"/>
+  <use href="#star" transform="translate(33 90) rotate(-10)"/><use href="#star" transform="translate(431 87) rotate(12) scale(.9)"/>
+  <use href="#star" transform="translate(25 50) scale(.6)"/><use href="#star" transform="translate(442 51) scale(.55)"/>
+</svg>
