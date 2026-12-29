@@ -63,7 +63,7 @@ const Uppi = (() => {
       document.getElementById('app').hidden=true;
       const note=document.getElementById('msg');
       note.hidden=false;
-      note.textContent='미리보기를 불러오지 못했어요. 새로고침해 주세요.';
+      note.textContent='홈페이지를 불러오지 못했어요. 새로고침해 주세요.';
     }
   }
   return {preview:true, readBoard, start, shell, icon, gate:()=>false};
